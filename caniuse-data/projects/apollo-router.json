@@ -1,0 +1,100 @@
+{
+  "name": "Apollo Router",
+  "types": ["gateway"],
+  "description": "A configurable, high-performance routing runtime for Apollo Federation",
+  "url": "https://github.com/apollographql/router",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "",
+      "note": ""
+    },
+    "capabilities": {
+      "since": "-"
+    },
+    "defer": {
+      "since": "1.8.0 (partial)",
+      "note": "Apollo Router only supports the [`incremental:0.1` spec](https://specs.apollo.dev/incremental/v0.1/) ([doc](https://www.apollographql.com/docs/graphos/routing/operations/defer))"
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "-"
+    },
+    "directives-on-directives": {
+      "since": "-",
+      "note": "Implemented in apollo-compiler `2.0.0-beta.2` ([apollo-rs pr](https://github.com/apollographql/apollo-rs/pull/1111)). The router `dev-v3.x` branch still uses `2.0.0-beta.1`."
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "empty-selection-sets": {
+      "since": "-",
+      "note": "Implemented in apollo-compiler `2.0.0-beta.2` ([parser pr](https://github.com/apollographql/apollo-rs/pull/1115), [compiler pr](https://github.com/apollographql/apollo-rs/pull/1116)). The router `dev-v3.x` branch still uses `2.0.0-beta.1`."
+    },
+    "executable-documents-descriptions": {
+      "since": "dev-v3.x",
+      "note": "Merged in the `dev-v3.x` branch with the upgrade to apollo-compiler v2 ([pr](https://github.com/apollographql/router/pull/10119)), available in `v3.0.0-preview.0`, not in a stable release yet. Parsing comes from [apollo-rs](https://github.com/apollographql/apollo-rs/pull/974)."
+    },
+    "field-extensions": {
+      "since": "?"
+    },
+    "fragment-arguments": {
+      "since": "-"
+    },
+    "graphql-response+json": {
+      "since": "dev-v3.x",
+      "note": "Merged in the `dev-v3.x` branch, not released yet ([pr](https://github.com/apollographql/router/pull/9977))"
+    },
+    "http-batching": {
+      "since": "2.6.0",
+      "note": "[doc](https://www.apollographql.com/docs/graphos/routing/performance/query-batching)"
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "-"
+    },
+    "one-of": {
+      "since": "dev-v3.x",
+      "note": "Merged in the `dev-v3.x` branch, available in `v3.0.0-preview.0`, not in a stable release yet ([pr](https://github.com/apollographql/router/pull/10124)). Stable 2.x releases still use apollo-compiler 1.x, which lacks `@oneOf` ([apollo-rs pr](https://github.com/apollographql/apollo-rs/pull/1030))."
+    },
+    "persisted-documents": {
+      "since": "(partial)",
+      "note": "The protocol for persisted documents is still TBD"
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "-"
+    },
+    "semantic-non-null": {
+      "since": "-"
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "-"
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

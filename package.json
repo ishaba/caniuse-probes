@@ -1,0 +1,35 @@
+{
+  "name": "caniuse-probes",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Runs real GraphQL servers and clients together and checks which experimental features really work",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "npm run compile && tsc && npm test",
+    "compile": "node src/clients/relay/compile.ts",
+    "test": "node --test --test-concurrency=4 \"test/*.test.ts\"",
+    "pairs": "npm run compile && node src/pairs.ts",
+    "probe": "node src/probe.ts",
+    "since": "node src/since.ts",
+    "fix": "node src/fix.ts",
+    "page": "node src/page.ts"
+  },
+  "dependencies": {
+    "@apollo/client": "4.3.12",
+    "@urql/core": "6.0.4",
+    "graphql": "17.2.0",
+    "react": "19.3.1",
+    "relay-runtime": "21.0.1",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/relay-runtime": "*",
+    "esbuild": "0.28.2",
+    "relay-compiler": "21.0.1",
+    "typescript": "^5.9"
+  }
+}

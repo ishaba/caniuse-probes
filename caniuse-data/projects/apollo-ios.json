@@ -1,0 +1,103 @@
+{
+  "name": "Apollo iOS",
+  "types": ["client"],
+  "description": "A GraphQL client for iOS that returns results as query-specific Swift types, and integrates with Xcode to show your Swift source and GraphQL side by side, with inline validation errors.",
+  "url": "https://github.com/apollographql/apollo-ios",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "",
+      "note": ""
+    },
+    "capabilities": {
+      "since": "n/a",
+      "note": "There is no server capability so far that could justify adding support in Apollo Client"
+    },
+    "defer": {
+      "since": "1.14.0 (partial)",
+      "note": "Apollo iOS only supports the [`incremental:0.1` spec](https://specs.apollo.dev/incremental/v0.1/) ([doc](https://www.apollographql.com/docs/ios/fetching/defer))"
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "-",
+      "note": "Requires support in GraphQL.js"
+    },
+    "directives-on-directives": {
+      "since": "2.2.0",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) 17.0.1, bundled since Apollo iOS 2.2.0 ([pr](https://github.com/apollographql/apollo-ios-dev/pull/1033))"
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "empty-selection-sets": {
+      "since": "-",
+      "note": "Requires [GraphQL.js](../project/graphql-js) 17.1.0. Apollo iOS 2.5.0 bundles 17.0.1"
+    },
+    "executable-documents-descriptions": {
+      "since": "2.1.0 (partial)",
+      "note": "Descriptions are parsed by [GraphQL.js](../project/graphql-js) 17.0.0-alpha.11 and later, but Apollo iOS does not use them in the generated code"
+    },
+    "field-extensions": {
+      "since": "?"
+    },
+    "fragment-arguments": {
+      "since": "-",
+      "note": "[GraphQL.js](../project/graphql-js) can parse fragment arguments with `experimentalFragmentArguments`, but Apollo iOS does not turn this option on"
+    },
+    "graphql-response+json": {
+      "since": "1.16.1"
+    },
+    "http-batching": {
+      "since": "?"
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "-"
+    },
+    "one-of": {
+      "since": "1.16.0",
+      "note": "[pr](https://github.com/apollographql/apollo-ios-dev/pull/537), [release](https://github.com/apollographql/apollo-ios/releases/tag/1.16.0)"
+    },
+    "persisted-documents": {
+      "since": "(partial)",
+      "note": "The protocol for persisted documents is still TBD"
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "n/a",
+      "note": "Not applicable to clients."
+    },
+    "semantic-non-null": {
+      "since": "-"
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "-",
+      "note": "[issue](https://github.com/apollographql/apollo-ios/issues/2269)"
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

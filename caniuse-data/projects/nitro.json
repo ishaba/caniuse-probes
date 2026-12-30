@@ -1,0 +1,83 @@
+{
+  "name": "Nitro",
+  "types": ["ide"],
+  "description": "Nitro is a cross-platform GraphQL IDE.",
+  "url": "https://chillicream.com/products/nitro",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "-"
+    },
+    "capabilities": {
+      "since": "-"
+    },
+    "defer": {
+      "since": ""
+    },
+    "deprecated-input-values": {
+      "since": ""
+    },
+    "deprecated-objects": {
+      "since": ""
+    },
+    "directives-on-directives": {
+      "since": "-"
+    },
+    "directives-on-variable-definitions": {
+      "since": ""
+    },
+    "executable-documents-descriptions": {
+      "since": ""
+    },
+    "field-extensions": {
+      "since": "n/a"
+    },
+    "fragment-arguments": {
+      "since": "-"
+    },
+    "graphql-response+json": {
+      "since": "-"
+    },
+    "http-batching": {
+      "since": "(partial)",
+      "note": "Variable batching only (an array of variable sets); no operation-array batching"
+    },
+    "interfaces-on-interfaces": {
+      "since": ""
+    },
+    "mutations": {
+      "since": ""
+    },
+    "on-error": {
+      "since": "-"
+    },
+    "one-of": {
+      "since": "(partial)",
+      "note": "Recognized when a schema is loaded via an SDL endpoint, but dropped on the introspection path"
+    },
+    "persisted-documents": {
+      "since": "-"
+    },
+    "queries": {
+      "since": ""
+    },
+    "repeatable-directives": {
+      "since": "(partial)",
+      "note": "Used for validation and completion, but the `repeatable` keyword is not shown in the schema viewer"
+    },
+    "semantic-introspection": {
+      "since": ""
+    },
+    "semantic-non-null": {
+      "since": "-"
+    },
+    "specified-by": {
+      "since": ""
+    },
+    "stream": {
+      "since": ""
+    },
+    "subscriptions": {
+      "since": ""
+    }
+  }
+}

@@ -1,0 +1,663 @@
+{
+ "date": "2026-12-29T19:12:40.412Z",
+ "node": "v24.14.1",
+ "caniuse": "a00fcca1542f4808eb9b26d63853597f4415f317",
+ "totals": {
+  "agrees": 68,
+  "differs": 3,
+  "fills a gap": 4
+ },
+ "results": [
+  {
+   "server": "graphql-yoga",
+   "version": "6.2.1",
+   "packages": {
+    "graphql": "17.2.0",
+    "@graphql-yoga/plugin-defer-stream": "4.2.1",
+    "@graphql-yoga/plugin-apq": "4.2.1",
+    "graphql-yoga": "6.2.1"
+   },
+   "features": {
+    "graphql-response+json": {
+     "verdict": "yes",
+     "evidence": "200 application/graphql-response+json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "3.4.1",
+     "result": "agrees"
+    },
+    "http-query": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "6.1.0",
+     "result": "agrees"
+    },
+    "http-batching": {
+     "verdict": "yes",
+     "detail": "JSON array",
+     "evidence": "200 application/json [{\"data\":{\"hello\":\"world\"}},{\"data\":{\"a\":\"world\"}}]",
+     "claim": "yes",
+     "since": "3.0.0",
+     "result": "agrees"
+    },
+    "defer": {
+     "verdict": "yes",
+     "detail": "v0.2: v0.2, v0.1: v0.1, unnamed: v0.1",
+     "evidence": "200 multipart/mixed  --- Content-Type: application/json; charset=utf-8 Content-Length: 41 {\"data\":{\"hello\":\"world\"},\"hasNext\":true} --- Content-Type: application/json; charset=utf-8 Content-Length: 68 {\"incremental\":[{\"data\":{\"slow\":\"late\"}",
+     "claim": "yes",
+     "since": "3.0.0",
+     "result": "agrees"
+    },
+    "stream": {
+     "verdict": "yes",
+     "detail": "v0.2: v0.2, v0.1: v0.1, unnamed: v0.1",
+     "evidence": "200 multipart/mixed  --- Content-Type: application/json; charset=utf-8 Content-Length: 46 {\"data\":{\"items\":[{\"id\":\"1\"}]},\"hasNext\":true} --- Content-Type: application/json; charset=utf-8 Content-Length: 74 {\"incremental\":[{\"items\":[{\"id\":\"2",
+     "claim": "yes",
+     "since": "3.0.0",
+     "result": "agrees"
+    },
+    "on-error": {
+     "verdict": "partial",
+     "detail": "HALT",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"boom\",\"locations\":[{\"line\":1,\"column\":21}],\"path\":[\"nested\",\"boom\"]}],\"data\":null}",
+     "claim": "partial",
+     "since": "6.2.0 (partial)",
+     "result": "agrees"
+    },
+    "one-of": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Within OneOf Input Object type \\\"Lookup\\\", exactly one field must be specified, and the value for that field must be non-null.\",\"locations\":[{\"line\":1,\"column\":12}],\"extensions\":{\"code\":\"GRAPHQL_VA",
+     "claim": "yes",
+     "since": "2.0.0",
+     "result": "agrees"
+    },
+    "fragment-arguments": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Syntax Error: Expected Name, found \\\"(\\\".\",\"locations\":[{\"line\":1,\"column\":13}],\"extensions\":{\"code\":\"GRAPHQL_PARSE_FAILED\"}}]}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "executable-documents-descriptions": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "empty-selection-sets": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"nested\":{}}}",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "automatic-persisted-queries": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\",\"apq1798571553513\":\"world\"}}",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "specified-by": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"specifiedByURL\":\"https://url.example/spec\"}}}",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "repeatable-directives": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__schema\":{\"directives\":[{\"name\":\"tag\",\"isRepeatable\":true},{\"name\":\"include\",\"isRepeatable\":false},{\"name\":\"skip\",\"isRepeatable\":false},{\"name\":\"deprecated\",\"isRepeatable\":false},{\"name\":\"specifiedBy\",\"isRepea",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "deprecated-input-values": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"fields\":[{\"name\":\"hello\",\"args\":[]},{\"name\":\"echo\",\"args\":[{\"name\":\"value\",\"isDeprecated\":false}]},{\"name\":\"slow\",\"args\":[]},{\"name\":\"nested\",\"args\":[]},{\"name\":\"items\",\"args\":[]},{\"name\":\"find\",\"args",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "capabilities": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Cannot query field \\\"__service\\\" on type \\\"Query\\\".\",\"locations\":[{\"line\":1,\"column\":3}],\"extensions\":{\"code\":\"GRAPHQL_VALIDATION_FAILED\"}}]}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "version": "6.0.1",
+   "packages": {
+    "graphql": "17.2.0",
+    "@apollo/server": "6.0.1"
+   },
+   "features": {
+    "graphql-response+json": {
+     "verdict": "yes",
+     "evidence": "200 application/graphql-response+json {\"data\":{\"hello\":\"world\"}} ",
+     "claim": "yes",
+     "since": "13.0.0",
+     "result": "agrees"
+    },
+    "http-query": {
+     "verdict": "no",
+     "evidence": "405 application/json {\"errors\":[{\"message\":\"Apollo Server supports only GET/POST requests.\",\"extensions\":{\"code\":\"BAD_REQUEST\"}}]} ",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "http-batching": {
+     "verdict": "yes",
+     "detail": "JSON array",
+     "evidence": "200 application/json [{\"data\":{\"hello\":\"world\"}} ,{\"data\":{\"a\":\"world\"}} ]",
+     "claim": "yes",
+     "since": "1.0.0",
+     "result": "agrees"
+    },
+    "defer": {
+     "verdict": "yes",
+     "detail": "v0.2: v0.2",
+     "evidence": "200 multipart/mixed  --- content-type: application/json; charset=utf-8 {\"data\":{\"hello\":\"world\"},\"pending\":[{\"id\":\"0\",\"path\":[]}],\"hasNext\":true} --- content-type: application/json; charset=utf-8 {\"hasNext\":false,\"incremental\":[{\"id\":\"0\",\"d",
+     "claim": "yes",
+     "since": "5.1.0",
+     "result": "agrees"
+    },
+    "stream": {
+     "verdict": "yes",
+     "detail": "v0.2: v0.2",
+     "evidence": "200 multipart/mixed  --- content-type: application/json; charset=utf-8 {\"data\":{\"items\":[{\"id\":\"1\"}]},\"pending\":[{\"id\":\"0\",\"path\":[\"items\"]}],\"hasNext\":true} --- content-type: application/json; charset=utf-8 {\"hasNext\":true,\"incremental\":[{",
+     "claim": "yes",
+     "since": "5.1.0",
+     "result": "agrees"
+    },
+    "on-error": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"boom\",\"locations\":[{\"line\":1,\"column\":21}],\"path\":[\"nested\",\"boom\"],\"extensions\":{\"code\":\"INTERNAL_SERVER_ERROR\"}}],\"data\":{\"hello\":\"world\",\"nested\":null}} ",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "one-of": {
+     "verdict": "yes",
+     "evidence": "400 application/json {\"errors\":[{\"message\":\"Within OneOf Input Object type \\\"Lookup\\\", exactly one field must be specified, and the value for that field must be non-null.\",\"locations\":[{\"line\":1,\"column\":12}],\"extensions\":{\"code\":\"GRAPHQL_VA",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "fragment-arguments": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"echo\":\"passed\"}} ",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "executable-documents-descriptions": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}} ",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "empty-selection-sets": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"nested\":{}}} ",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "automatic-persisted-queries": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\",\"apq1798571554523\":\"world\"}} ",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "specified-by": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"specifiedByURL\":\"https://url.example/spec\"}}} ",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "repeatable-directives": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__schema\":{\"directives\":[{\"name\":\"tag\",\"isRepeatable\":true},{\"name\":\"defer\",\"isRepeatable\":false},{\"name\":\"stream\",\"isRepeatable\":false},{\"name\":\"include\",\"isRepeatable\":false},{\"name\":\"skip\",\"isRepeatable\":fal",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "deprecated-input-values": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"fields\":[{\"name\":\"hello\",\"args\":[]},{\"name\":\"echo\",\"args\":[{\"name\":\"value\",\"isDeprecated\":false}]},{\"name\":\"slow\",\"args\":[]},{\"name\":\"nested\",\"args\":[]},{\"name\":\"items\",\"args\":[]},{\"name\":\"find\",\"args",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "capabilities": {
+     "verdict": "no",
+     "evidence": "400 application/json {\"errors\":[{\"message\":\"Cannot query field \\\"__service\\\" on type \\\"Query\\\".\",\"locations\":[{\"line\":1,\"column\":3}],\"extensions\":{\"code\":\"GRAPHQL_VALIDATION_FAILED\"}}]} ",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "version": "16.14.3",
+   "packages": {
+    "graphql": "17.2.0",
+    "fastify": "5.12.10",
+    "mercurius": "16.14.3"
+   },
+   "features": {
+    "graphql-response+json": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "http-query": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "16.12.0",
+     "result": "agrees"
+    },
+    "http-batching": {
+     "verdict": "yes",
+     "detail": "JSON array",
+     "evidence": "200 application/json [{\"data\":{\"hello\":\"world\"}},{\"data\":{\"a\":\"world\"}}]",
+     "claim": "yes",
+     "since": "4.1.0",
+     "result": "agrees"
+    },
+    "defer": {
+     "verdict": "yes",
+     "detail": "v0.1: v0.1",
+     "evidence": "200 multipart/mixed  --- content-type: application/json; charset=utf-8 {\"hasNext\":true,\"data\":{\"hello\":\"world\"}} --- content-type: application/json; charset=utf-8 {\"hasNext\":false,\"incremental\":[{\"path\":[],\"data\":{\"slow\":\"late\"}}]} ----- ",
+     "claim": "yes",
+     "since": "16.12.0",
+     "result": "agrees"
+    },
+    "stream": {
+     "verdict": "no",
+     "evidence": "400 application/json {\"data\":null,\"errors\":[{\"message\":\"Unknown directive \\\"@stream\\\".\",\"locations\":[{\"line\":1,\"column\":9}]}]}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "on-error": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"boom\",\"locations\":[{\"line\":1,\"column\":21}],\"path\":[\"nested\",\"boom\"]}],\"data\":{\"hello\":\"world\",\"nested\":null}}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "one-of": {
+     "verdict": "yes",
+     "evidence": "400 application/json {\"data\":null,\"errors\":[{\"message\":\"Within OneOf Input Object type \\\"Lookup\\\", exactly one field must be specified, and the value for that field must be non-null.\",\"locations\":[{\"line\":1,\"column\":12}]}]}",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "fragment-arguments": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"echo\":\"passed\"}}",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "executable-documents-descriptions": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "empty-selection-sets": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"nested\":{}}}",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "automatic-persisted-queries": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\",\"apq1798571554972\":\"world\"}}",
+     "claim": "yes",
+     "since": "5.0.0",
+     "result": "agrees"
+    },
+    "specified-by": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"specifiedByURL\":\"https://url.example/spec\"}}}",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "repeatable-directives": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__schema\":{\"directives\":[{\"name\":\"tag\",\"isRepeatable\":true},{\"name\":\"include\",\"isRepeatable\":false},{\"name\":\"skip\",\"isRepeatable\":false},{\"name\":\"deprecated\",\"isRepeatable\":false},{\"name\":\"specifiedBy\",\"isRepea",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "deprecated-input-values": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"fields\":[{\"name\":\"hello\",\"args\":[]},{\"name\":\"echo\",\"args\":[{\"name\":\"value\",\"isDeprecated\":false}]},{\"name\":\"slow\",\"args\":[]},{\"name\":\"nested\",\"args\":[]},{\"name\":\"items\",\"args\":[]},{\"name\":\"find\",\"args",
+     "claim": "yes",
+     "since": "n/a",
+     "result": "agrees"
+    },
+    "capabilities": {
+     "verdict": "no",
+     "evidence": "400 application/json {\"data\":null,\"errors\":[{\"message\":\"Cannot query field \\\"__service\\\" on type \\\"Query\\\".\",\"locations\":[{\"line\":1,\"column\":3}]}]}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "version": "16.8.3",
+   "features": {
+    "graphql-response+json": {
+     "verdict": "yes",
+     "evidence": "200 application/graphql-response+json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "13.0.0",
+     "result": "agrees"
+    },
+    "http-query": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "16.7.0",
+     "result": "agrees"
+    },
+    "http-batching": {
+     "verdict": "yes",
+     "detail": "JSON Lines",
+     "evidence": "200 application/jsonl {\"requestIndex\":0,\"data\":{\"hello\":\"world\"}} {\"requestIndex\":1,\"data\":{\"a\":\"world\"}} ",
+     "claim": "yes",
+     "since": "16.0.0",
+     "result": "agrees"
+    },
+    "defer": {
+     "verdict": "yes",
+     "detail": "v0.2: v0.2, v0.1: answers in v0.2, unnamed: v0.2",
+     "evidence": "200 multipart/mixed  --- Content-Type: application/json; charset=utf-8 {\"data\":{\"hello\":\"world\"},\"pending\":[{\"id\":\"2\",\"path\":[]}],\"hasNext\":true} --- Content-Type: application/json; charset=utf-8 {\"incremental\":[{\"id\":\"2\",\"data\":{\"slow\":\"la",
+     "claim": "yes",
+     "since": "16.0.0",
+     "result": "agrees"
+    },
+    "stream": {
+     "verdict": "no",
+     "evidence": "200 multipart/mixed  --- Content-Type: application/json; charset=utf-8 {\"data\":{\"items\":[{\"id\":\"1\"},{\"id\":\"2\"},{\"id\":\"3\"}]}} ----- ",
+     "claim": "yes",
+     "since": "16.0.0",
+     "result": "differs"
+    },
+    "on-error": {
+     "verdict": "partial",
+     "detail": "NULL",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"boom\",\"path\":[\"nested\",\"boom\"]}],\"data\":{\"hello\":\"world\",\"nested\":{\"ok\":\"fine\",\"boom\":null}}}",
+     "claim": "yes",
+     "since": "16.0.0",
+     "result": "differs"
+    },
+    "one-of": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"The OneOf Input Object `Lookup` requires that exactly one field must be supplied and that field must not be `null`.\",\"locations\":[{\"line\":1,\"column\":12}],\"path\":[\"find\"],\"extensions\":{\"type\":\"Looku",
+     "claim": "yes",
+     "since": "13.0.0",
+     "result": "agrees"
+    },
+    "fragment-arguments": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Expected a `Name`-token, but found a `LeftParenthesis`-token.\",\"locations\":[{\"line\":1,\"column\":13}],\"extensions\":{\"code\":\"HC0011\"}}]}",
+     "claim": "yes",
+     "since": "0.8.0",
+     "result": "differs"
+    },
+    "executable-documents-descriptions": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "16.0.0",
+     "result": "agrees"
+    },
+    "empty-selection-sets": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"nested\":{}}}",
+     "claim": "yes",
+     "since": "16.7.0",
+     "result": "agrees"
+    },
+    "automatic-persisted-queries": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\",\"apq1798571557034\":\"world\"}}",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "specified-by": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"specifiedByURL\":\"https://url.example/spec\"}}}",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "repeatable-directives": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__schema\":{\"directives\":[{\"name\":\"defer\",\"isRepeatable\":false},{\"name\":\"stream\",\"isRepeatable\":false},{\"name\":\"skip\",\"isRepeatable\":false},{\"name\":\"include\",\"isRepeatable\":false},{\"name\":\"deprecated\",\"isRepeata",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "deprecated-input-values": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"fields\":[{\"name\":\"hello\",\"args\":[]},{\"name\":\"echo\",\"args\":[{\"name\":\"value\",\"isDeprecated\":false}]},{\"name\":\"slow\",\"args\":[]},{\"name\":\"nested\",\"args\":[]},{\"name\":\"items\",\"args\":[]},{\"name\":\"find\",\"args",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "capabilities": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"The field `__service` does not exist on the type `Query`.\",\"locations\":[{\"line\":1,\"column\":3}],\"extensions\":{\"type\":\"Query\",\"field\":\"__service\",\"responseName\":\"__service\",\"specifiedBy\":\"https://spe",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "version": "2.1.1",
+   "features": {
+    "graphql-response+json": {
+     "verdict": "yes",
+     "evidence": "200 application/graphql-response+json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "1.4.0",
+     "result": "agrees"
+    },
+    "http-query": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}",
+     "claim": "yes",
+     "since": "2.1.0-M1",
+     "result": "agrees"
+    },
+    "http-batching": {
+     "verdict": "no",
+     "evidence": "415  ",
+     "claim": "unknown",
+     "since": "?",
+     "result": "fills a gap"
+    },
+    "defer": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\",\"slow\":\"late\"}}",
+     "claim": "unknown",
+     "since": "?",
+     "result": "fills a gap"
+    },
+    "stream": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Validation error (UnknownDirective@[items]) : Unknown directive 'stream'\",\"locations\":[{\"line\":1,\"column\":9}],\"extensions\":{\"classification\":\"ValidationError\"}},{\"message\":\"Validation error (Unknow",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "on-error": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"INTERNAL_ERROR for 3a06f92f-e3f7-4e15-bc82-7354c475e8f6\",\"locations\":[{\"line\":1,\"column\":21}],\"path\":[\"nested\",\"boom\"],\"extensions\":{\"classification\":\"INTERNAL_ERROR\"}}],\"data\":{\"hello\":\"world\",\"ne",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "one-of": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Validation error (WrongType@[find]) : Exactly one key must be specified for OneOf type 'Lookup'.\",\"locations\":[{\"line\":1,\"column\":8}],\"extensions\":{\"classification\":\"ValidationError\"}}]}",
+     "claim": "unknown",
+     "since": "?",
+     "result": "fills a gap"
+    },
+    "fragment-arguments": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Invalid syntax with offending token '(' at line 1 column 13\",\"locations\":[{\"line\":1,\"column\":13}],\"extensions\":{\"classification\":\"InvalidSyntax\"}}]}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "executable-documents-descriptions": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Invalid syntax with offending token '\\\"what it is for\\\"' at line 1 column 1\",\"locations\":[{\"line\":1,\"column\":1}],\"extensions\":{\"classification\":\"InvalidSyntax\"}}]}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    },
+    "empty-selection-sets": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Invalid syntax with offending token '}' at line 1 column 11\",\"locations\":[{\"line\":1,\"column\":11}],\"extensions\":{\"classification\":\"InvalidSyntax\"}}]}",
+     "claim": "unknown",
+     "result": "fills a gap"
+    },
+    "automatic-persisted-queries": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\",\"apq1798571559026\":\"world\"}}",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "specified-by": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"specifiedByURL\":\"https://url.example/spec\"}}}",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "repeatable-directives": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__schema\":{\"directives\":[{\"name\":\"include\",\"isRepeatable\":false},{\"name\":\"skip\",\"isRepeatable\":false},{\"name\":\"defer\",\"isRepeatable\":false},{\"name\":\"experimental_disableErrorPropagation\",\"isRepeatable\":false},{",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "deprecated-input-values": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"fields\":[{\"name\":\"hello\",\"args\":[]},{\"name\":\"echo\",\"args\":[{\"name\":\"value\",\"isDeprecated\":false}]},{\"name\":\"slow\",\"args\":[]},{\"name\":\"nested\",\"args\":[]},{\"name\":\"items\",\"args\":[]},{\"name\":\"find\",\"args",
+     "claim": "yes",
+     "since": "",
+     "result": "agrees"
+    },
+    "capabilities": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Validation error (FieldUndefined@[__service]) : Field '__service' in type 'Query' is undefined\",\"locations\":[{\"line\":1,\"column\":3}],\"extensions\":{\"classification\":\"ValidationError\"}}]}",
+     "claim": "no",
+     "since": "-",
+     "result": "agrees"
+    }
+   }
+  },
+  {
+   "server": "graphql-http",
+   "version": "1.23.3",
+   "packages": {
+    "graphql": "17.2.0",
+    "graphql-http": "1.23.3"
+   },
+   "features": {
+    "graphql-response+json": {
+     "verdict": "yes",
+     "evidence": "200 application/graphql-response+json {\"data\":{\"hello\":\"world\"}}"
+    },
+    "http-query": {
+     "verdict": "no",
+     "evidence": "405  "
+    },
+    "http-batching": {
+     "verdict": "no",
+     "evidence": "406  "
+    },
+    "defer": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Unknown directive \\\"@defer\\\".\",\"locations\":[{\"line\":1,\"column\":13}]}]}"
+    },
+    "stream": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Unknown directive \\\"@stream\\\".\",\"locations\":[{\"line\":1,\"column\":9}]}]}"
+    },
+    "on-error": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"boom\",\"locations\":[{\"line\":1,\"column\":21}],\"path\":[\"nested\",\"boom\"]}],\"data\":{\"hello\":\"world\",\"nested\":null}}"
+    },
+    "one-of": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Within OneOf Input Object type \\\"Lookup\\\", exactly one field must be specified, and the value for that field must be non-null.\",\"locations\":[{\"line\":1,\"column\":12}]}]}"
+    },
+    "fragment-arguments": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Syntax Error: Expected Name, found \\\"(\\\".\",\"locations\":[{\"line\":1,\"column\":13}]}]}"
+    },
+    "executable-documents-descriptions": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"hello\":\"world\"}}"
+    },
+    "empty-selection-sets": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"nested\":{}}}"
+    },
+    "automatic-persisted-queries": {
+     "verdict": "no",
+     "evidence": "400 application/json {\"errors\":[{\"message\":\"Missing query\"}]}"
+    },
+    "specified-by": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"specifiedByURL\":\"https://url.example/spec\"}}}"
+    },
+    "repeatable-directives": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__schema\":{\"directives\":[{\"name\":\"tag\",\"isRepeatable\":true},{\"name\":\"include\",\"isRepeatable\":false},{\"name\":\"skip\",\"isRepeatable\":false},{\"name\":\"deprecated\",\"isRepeatable\":false},{\"name\":\"specifiedBy\",\"isRepea"
+    },
+    "deprecated-input-values": {
+     "verdict": "yes",
+     "evidence": "200 application/json {\"data\":{\"__type\":{\"fields\":[{\"name\":\"hello\",\"args\":[]},{\"name\":\"echo\",\"args\":[{\"name\":\"value\",\"isDeprecated\":false}]},{\"name\":\"slow\",\"args\":[]},{\"name\":\"nested\",\"args\":[]},{\"name\":\"items\",\"args\":[]},{\"name\":\"find\",\"args"
+    },
+    "capabilities": {
+     "verdict": "no",
+     "evidence": "200 application/json {\"errors\":[{\"message\":\"Cannot query field \\\"__service\\\" on type \\\"Query\\\".\",\"locations\":[{\"line\":1,\"column\":3}]}]}"
+    }
+   }
+  }
+ ]
+}

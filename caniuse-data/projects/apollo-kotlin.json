@@ -1,0 +1,113 @@
+{
+  "name": "Apollo Kotlin",
+  "types": ["implementation", "client"],
+  "description": "A strongly-typed, caching GraphQL client for the JVM, Android, and Kotlin multiplatform. Over time, Apollo Kotlin grew into a full Kotlin implementation of the GraphQL spec. This explains why features such as capabilities or direcdtives on directives are implemented",
+  "url": "https://github.com/apollographql/apollo-kotlin",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "",
+      "note": ""
+    },
+    "capabilities": {
+      "since": "5.0.0-alpha.5",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/6858), experimental and not documented yet."
+    },
+    "defer": {
+      "since": "5.0.0-alpha.3",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/6331), [doc](https://www.apollographql.com/docs/kotlin/v5/fetching/defer)"
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "-"
+    },
+    "directives-on-directives": {
+      "since": "5.0.0-alpha.4",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/6803), experimental, behind the `allowDirectivesOnDirectives` flag, and not documented yet."
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "empty-types": {
+      "since": "main",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/7035), empty objects and interfaces only (not verified for unions, input objects and enums)."
+    },
+    "empty-selection-sets": {
+      "since": "5.2.0",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/7015), [release](https://github.com/apollographql/apollo-kotlin/releases/tag/v5.2.0)"
+    },
+    "executable-documents-descriptions": {
+      "since": "4.0.0",
+      "note": "This has been supported for a long time and there is no feature flag. Apollo Kotlin does not detect this as an error if a document were to include them."
+    },
+    "field-extensions": {
+      "since": "5.0.0-alpha.5",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/6856), experimental and not documented yet."
+    },
+    "fragment-arguments": {
+      "since": "5.0.0-alpha.5",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/6882), experimental and not documented yet."
+    },
+    "graphql-response+json": {
+      "since": "4.1.0",
+      "note": "[Apollo Kotlin pull request](https://github.com/apollographql/apollo-kotlin/pull/6170)"
+    },
+    "http-batching": {
+      "since": "4.0.0 (partial)",
+      "note": "Apollo Kotlin supports operation batching using the [Apollo format](https://www.apollographql.com/docs/graphos/routing/performance/query-batching#query-batch-formats). Variable batching is not supported."
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "5.0.0-alpha.5",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/6860), experimental and not documented yet."
+    },
+    "one-of": {
+      "since": "4.0.0"
+    },
+    "persisted-documents": {
+      "since": "(partial)",
+      "note": "The protocol for persisted documents is still TBD"
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "http-query": {
+      "since": "5.2.0",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/7016)"
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "-"
+    },
+    "semantic-non-null": {
+      "since": "4.0.0",
+      "note": "[doc](https://www.apollographql.com/docs/kotlin/v5/advanced/nullability)"
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "5.0.0-alpha.3",
+      "note": "[pr](https://github.com/apollographql/apollo-kotlin/pull/6331), [doc](https://www.apollographql.com/docs/kotlin/v5/fetching/defer)"
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

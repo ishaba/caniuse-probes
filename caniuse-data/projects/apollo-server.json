@@ -1,0 +1,113 @@
+{
+  "name": "Apollo Server",
+  "types": ["server"],
+  "description": "A GraphQL server from Apollo that works with any Node.js HTTP framework",
+  "url": "https://github.com/apollographql/apollo-server",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "",
+      "note": ""
+    },
+    "capabilities": {
+      "since": "-",
+      "note": "Requires support in [GraphQL.js](../project/graphql-js) ([pr](https://github.com/graphql/graphql-js/pull/4523))"
+    },
+    "defer": {
+      "since": "5.1.0",
+      "note": "On 5.x, `@defer` support is experimental and requires `graphql-js:17.0.0-alpha.9`. Starting with 6.0.0, it works with released versions of [GraphQL.js](../project/graphql-js) 17 ([doc](https://www.apollographql.com/docs/apollo-server/workflow/requests#incremental-delivery-experimental))"
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "-",
+      "note": "Requires support in [GraphQL.js](../project/graphql-js) ([pr](https://github.com/graphql/graphql-js/pull/3818))"
+    },
+    "directives-on-directives": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting with 16.14.0. Works without a flag on Apollo Server 6, which requires `graphql@^17.1.0`. On Apollo Server 5 with GraphQL.js 16.x, the flag can't be passed through `typeDefs`: build the schema with `buildSchema(sdl, { experimentalDirectivesOnDirectiveDefinitions: true })` and pass it as `schema`."
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "empty-selection-sets": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting with 17.1.0, which requires Apollo Server 6.0.0 or later."
+    },
+    "empty-types": {
+      "since": "-",
+      "note": "Requires support in [GraphQL.js](../project/graphql-js) ([objects pr](https://github.com/graphql/graphql-js/pull/4862), [interfaces and unions pr](https://github.com/graphql/graphql-js/pull/4863))"
+    },
+    "executable-documents-descriptions": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting with 16.12.0"
+    },
+    "field-extensions": {
+      "since": "?"
+    },
+    "fragment-arguments": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) 17, which requires Apollo Server 6.0.0 or later. Opt in with `parseOptions: { experimentalFragmentArguments: true }`."
+    },
+    "graphql-response+json": {
+      "since": "13.0.0",
+      "note": "[Apollo Server pull request](https://github.com/apollographql/apollo-server/pull/6827)"
+    },
+    "http-batching": {
+      "since": "1.0.0",
+      "note": "Opt-in via `allowBatchedHttpRequests` since 4.0.0 ([doc](https://www.apollographql.com/docs/apollo-server/api/apollo-server#allowbatchedhttprequests))"
+    },
+    "http-query": {
+      "since": "-",
+      "note": "Apollo Server only accepts GET and POST requests (checked with 6.0.0)"
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "-",
+      "note": "Requires support in [GraphQL.js](../project/graphql-js) ([pr](https://github.com/graphql/graphql-js/pull/4364))"
+    },
+    "one-of": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting with 16.9.0"
+    },
+    "persisted-documents": {
+      "since": "(partial)",
+      "note": "The protocol for persisted documents is still TBD"
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "?"
+    },
+    "semantic-non-null": {
+      "since": "?"
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "5.1.0",
+      "note": "On 5.x, `@stream` support is experimental and requires `graphql-js:17.0.0-alpha.9`. Starting with 6.0.0, it works with released versions of [GraphQL.js](../project/graphql-js) 17 ([doc](https://www.apollographql.com/docs/apollo-server/workflow/requests#incremental-delivery-experimental))"
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

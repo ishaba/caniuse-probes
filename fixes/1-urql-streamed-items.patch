@@ -1,0 +1,105 @@
+diff --git a/.changeset/streamed-items-by-id.md b/.changeset/streamed-items-by-id.md
+new file mode 100644
+index 00000000..2dec0453
+--- /dev/null
++++ b/.changeset/streamed-items-by-id.md
+@@ -0,0 +1,5 @@
++---
++'@urql/core': patch
++---
++
++Append `@stream` items that refer to a `pending` entry to the list of that entry, rather than writing them next to it.
+diff --git a/packages/core/src/types.ts b/packages/core/src/types.ts
+index f7aa7b34..56b35ed3 100644
+--- a/packages/core/src/types.ts
++++ b/packages/core/src/types.ts
+@@ -173,6 +173,8 @@ export interface IncrementalPayload {
+    * The `items`, when provided, is set onto a range in an array, at the given JSON
+    * `path`. The start index is the last entry of the `path` and the end index is
+    * the length of the `items` list added to this index.
++   * When the payload has an `id` instead of a `path`, the items are appended to the list
++   * that the `pending` entry points at.
+    * This isn't set when `data` is set.
+    */
+   items?: readonly unknown[] | null;
+diff --git a/packages/core/src/utils/result.test.ts b/packages/core/src/utils/result.test.ts
+index 155215ac..ae00b733 100644
+--- a/packages/core/src/utils/result.test.ts
++++ b/packages/core/src/utils/result.test.ts
+@@ -191,6 +191,59 @@ describe('mergeResultPatch (defer/stream latest', () => {
+       },
+     });
+   });
++
++  it('should append streamed items to the pending list', () => {
++    const pending = [{ id: '0', path: ['nested', 'items'] }];
++    const prevResult: OperationResult = {
++      operation: queryOperation,
++      stale: false,
++      hasNext: true,
++      data: { nested: { id: 'nested', items: [{ id: 'a' }] } },
++    };
++
++    const merged = mergeResultPatch(
++      prevResult,
++      { incremental: [{ id: '0', items: [{ id: 'b' }] }], hasNext: true },
++      undefined,
++      pending
++    );
++
++    const merged2 = mergeResultPatch(
++      merged,
++      {
++        incremental: [{ id: '0', items: [{ id: 'c' }, null] }],
++        hasNext: false,
++      },
++      undefined,
++      pending
++    );
++
++    expect(prevResult.data.nested.items).toStrictEqual([{ id: 'a' }]);
++    expect(merged.data.nested).toStrictEqual({
++      id: 'nested',
++      items: [{ id: 'a' }, { id: 'b' }],
++    });
++    expect(merged2.data.nested).toStrictEqual({
++      id: 'nested',
++      items: [{ id: 'a' }, { id: 'b' }, { id: 'c' }, null],
++    });
++  });
++
++  it('should append streamed items to a list inside a list', () => {
++    const merged = mergeResultPatch(
++      {
++        operation: queryOperation,
++        stale: false,
++        hasNext: true,
++        data: { matrix: [['a'], ['b']] },
++      },
++      { incremental: [{ id: '0', items: ['c'] }], hasNext: false },
++      undefined,
++      [{ id: '0', path: ['matrix', 1] }]
++    );
++
++    expect(merged.data).toStrictEqual({ matrix: [['a'], ['b', 'c']] });
++  });
+ });
+ 
+ describe('mergeResultPatch (defer/stream pre June-2023)', () => {
+diff --git a/packages/core/src/utils/result.ts b/packages/core/src/utils/result.ts
+index fbe4f58c..fd0c44c7 100644
+--- a/packages/core/src/utils/result.ts
++++ b/packages/core/src/utils/result.ts
+@@ -148,6 +148,12 @@ export const mergeResultPatch = (
+       }
+ 
+       if (patch.items) {
++        // NOTE: A `pending` path points at the list itself, while the older `path` ends in a start index
++        if (!patch.path && Array.isArray(part[prop])) {
++          part = part[prop] = [...part[prop]];
++          prop = part.length;
++        }
++
+         const startIndex = +prop >= 0 ? (prop as number) : 0;
+         for (let i = 0, l = patch.items.length; i < l; i++)
+           part[startIndex + i] = deepMerge(

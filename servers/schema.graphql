@@ -1,0 +1,35 @@
+directive @tag(name: String!) repeatable on FIELD_DEFINITION
+
+scalar Url @specifiedBy(url: "https://url.example/spec")
+
+input Lookup @oneOf {
+  id: ID
+  name: String
+}
+
+type Item {
+  id: ID!
+  slow: String
+}
+
+type Nested {
+  ok: String
+  boom: String!
+  slow: String
+  deep: Nested
+}
+
+type Query {
+  hello: String @tag(name: "a") @tag(name: "b")
+  echo(value: String): String
+  slow: String
+  nested: Nested
+  items: [Item!]!
+  find(by: Lookup!): String
+  renamed(old: String @deprecated(reason: "use new"), new: String): String
+  url: Url
+}
+
+type Mutation {
+  bump: Int
+}

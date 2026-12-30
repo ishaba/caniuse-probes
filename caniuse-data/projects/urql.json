@@ -1,0 +1,104 @@
+{
+  "name": "urql",
+  "types": ["client"],
+  "description": "A highly customizable and versatile GraphQL client with which you add on features like normalized caching as you grow.",
+  "url": "https://github.com/FormidableLabs/urql",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "",
+      "note": "With the `@urql/exchange-persisted` package ([doc](https://github.com/urql-graphql/urql/blob/main/docs/advanced/persistence-and-uploads.md))"
+    },
+    "capabilities": {
+      "since": "n/a",
+      "note": "There is no built-in service-capabilities discovery/configuration in urql."
+    },
+    "defer": {
+      "since": "2.3.0",
+      "note": "Experimental multipart incremental delivery support for `@defer` and `@stream` was added in 2.3.0 ([pr](https://github.com/FormidableLabs/urql/pull/1854)). The protocol was later updated in 3.2.0 ([pr](https://github.com/urql-graphql/urql/pull/3007)) and 4.1.4 ([pr](https://github.com/urql-graphql/urql/pull/3389))."
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "n/a",
+      "note": "urql is not schema-aware and does not warn or typecheck deprecated object usage."
+    },
+    "directives-on-directives": {
+      "since": "n/a",
+      "note": "This is SDL syntax and does not apply to urql's executable operation handling."
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "executable-documents-descriptions": {
+      "since": "4.0.0 (partial)",
+      "note": "Since 4.0.0, urql relies on [`@0no-co/graphql.web`](https://github.com/0no-co/graphql.web), which supports executable definitions descriptions starting with 1.2.0 ([changelog](https://github.com/0no-co/graphql.web/blob/main/CHANGELOG.md#120)). Older urql versions depend on the installed `graphql` peer version."
+    },
+    "field-extensions": {
+      "since": "n/a",
+      "note": "This is SDL syntax and does not apply to urql's executable operation handling."
+    },
+    "fragment-arguments": {
+      "since": "-",
+      "note": "Not supported by urql's built-in parser."
+    },
+    "graphql-response+json": {
+      "since": "3.2.0",
+      "note": "[pr](https://github.com/urql-graphql/urql/pull/3007)"
+    },
+    "http-batching": {
+      "since": "-",
+      "note": "Explicitly unsupported by the built-in fetch implementation ([source](https://github.com/urql-graphql/urql/blob/main/packages/core/src/internal/fetchSource.ts#L21-L24))."
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "-",
+      "note": "The built-in fetch request body does not include the GraphQL `onError` request parameter."
+    },
+    "one-of": {
+      "since": "n/a",
+      "note": "urql does not perform schema validation or generate input object types; OneOf variables are sent as regular GraphQL variables."
+    },
+    "persisted-documents": {
+      "since": "4.3.0 (partial)",
+      "note": "Sends a `documentId` instead of the query. The protocol for persisted documents is still TBD ([pr](https://github.com/urql-graphql/urql/pull/3515))"
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "n/a",
+      "note": "Not applicable to urql's client runtime."
+    },
+    "semantic-non-null": {
+      "since": "n/a",
+      "note": "urql does not perform schema-based type generation or nullability analysis."
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "2.3.0",
+      "note": "Experimental multipart incremental delivery support for `@defer` and `@stream` was added in 2.3.0 ([pr](https://github.com/FormidableLabs/urql/pull/1854)). The protocol was later updated in 3.2.0 ([pr](https://github.com/urql-graphql/urql/pull/3007)) and 4.1.4 ([pr](https://github.com/urql-graphql/urql/pull/3389))."
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

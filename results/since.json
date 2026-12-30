@@ -1,0 +1,336 @@
+{
+ "date": "2026-12-29T19:19:33.198Z",
+ "rows": [
+  {
+   "server": "graphql-yoga",
+   "feature": "graphql-response+json",
+   "caniuse": "3.4.1",
+   "caniuseVersionExists": true,
+   "range": [
+    "3.0.0",
+    "6.2.1"
+   ],
+   "tried": {
+    "3.0.0": "yes",
+    "6.2.1": "yes"
+   },
+   "installed": {
+    "3.0.0": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "3.0.0"
+    },
+    "6.2.1": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.2.1"
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "feature": "http-query",
+   "caniuse": "6.1.0",
+   "caniuseVersionExists": true,
+   "range": [
+    "5.0.0",
+    "6.2.1"
+   ],
+   "change": {
+    "last": "6.0.1",
+    "first": "6.1.0"
+   },
+   "tried": {
+    "5.0.0": "no",
+    "6.2.1": "yes",
+    "5.13.2": "no",
+    "5.21.0": "no",
+    "5.24.3": "no",
+    "6.0.0": "no",
+    "6.1.0": "yes",
+    "6.0.1": "no"
+   },
+   "installed": {
+    "5.0.0": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "5.0.0"
+    },
+    "6.2.1": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.2.1"
+    },
+    "5.13.2": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "5.13.2"
+    },
+    "5.21.0": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "5.21.0"
+    },
+    "5.24.3": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "5.24.3"
+    },
+    "6.0.0": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.0.0"
+    },
+    "6.1.0": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.1.0"
+    },
+    "6.0.1": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.0.1"
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "feature": "on-error",
+   "caniuse": "6.2.0 (partial)",
+   "caniuseVersionExists": true,
+   "range": [
+    "6.0.0",
+    "6.2.1"
+   ],
+   "change": {
+    "last": "6.1.1",
+    "first": "6.2.0"
+   },
+   "tried": {
+    "6.0.0": "no",
+    "6.2.1": "partial",
+    "6.1.0": "no",
+    "6.1.1": "no",
+    "6.2.0": "partial"
+   },
+   "installed": {
+    "6.0.0": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.0.0"
+    },
+    "6.2.1": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.2.1"
+    },
+    "6.1.0": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.1.0"
+    },
+    "6.1.1": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.1.1"
+    },
+    "6.2.0": {
+     "graphql": "16.16.0",
+     "@graphql-yoga/plugin-defer-stream": "4.2.1",
+     "@graphql-yoga/plugin-apq": "4.2.1",
+     "graphql-yoga": "6.2.0"
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "feature": "graphql-response+json",
+   "caniuse": "13.0.0",
+   "caniuseVersionExists": false,
+   "range": [
+    "4.0.0",
+    "5.5.5"
+   ],
+   "tried": {
+    "4.0.0": "yes",
+    "5.5.5": "yes"
+   },
+   "installed": {
+    "4.0.0": {
+     "graphql": "16.16.0",
+     "@apollo/server": "4.0.0"
+    },
+    "5.5.5": {
+     "graphql": "16.16.0",
+     "@apollo/server": "5.5.5"
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "feature": "http-query",
+   "caniuse": "16.12.0",
+   "caniuseVersionExists": true,
+   "range": [
+    "16.0.0",
+    "16.14.3"
+   ],
+   "change": {
+    "last": "16.11.0",
+    "first": "16.12.0"
+   },
+   "tried": {
+    "16.0.0": "no",
+    "16.14.3": "yes",
+    "16.9.0": "no",
+    "16.12.1": "yes",
+    "16.10.1": "no",
+    "16.11.0": "no",
+    "16.12.0": "yes"
+   },
+   "installed": {
+    "16.0.0": {
+     "graphql": "16.16.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.0.0"
+    },
+    "16.14.3": {
+     "graphql": "16.16.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.14.3"
+    },
+    "16.9.0": {
+     "graphql": "16.16.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.9.0"
+    },
+    "16.12.1": {
+     "graphql": "16.16.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.12.1"
+    },
+    "16.10.1": {
+     "graphql": "16.16.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.10.1"
+    },
+    "16.11.0": {
+     "graphql": "16.16.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.11.0"
+    },
+    "16.12.0": {
+     "graphql": "16.16.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.12.0"
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "feature": "defer",
+   "caniuse": "16.12.0",
+   "caniuseVersionExists": true,
+   "range": [
+    "16.0.0",
+    "16.14.3"
+   ],
+   "change": {
+    "last": "16.11.0",
+    "first": "16.12.0"
+   },
+   "tried": {
+    "16.0.0": "no",
+    "16.14.3": "yes",
+    "16.9.0": "no",
+    "16.12.1": "yes",
+    "16.10.1": "no",
+    "16.11.0": "no",
+    "16.12.0": "yes"
+   },
+   "installed": {
+    "16.0.0": {
+     "graphql": "17.2.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.0.0"
+    },
+    "16.14.3": {
+     "graphql": "17.2.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.14.3"
+    },
+    "16.9.0": {
+     "graphql": "17.2.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.9.0"
+    },
+    "16.12.1": {
+     "graphql": "17.2.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.12.1"
+    },
+    "16.10.1": {
+     "graphql": "17.2.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.10.1"
+    },
+    "16.11.0": {
+     "graphql": "17.2.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.11.0"
+    },
+    "16.12.0": {
+     "graphql": "17.2.0",
+     "fastify": "5.12.10",
+     "mercurius": "16.12.0"
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "feature": "stream",
+   "caniuse": "16.0.0",
+   "caniuseVersionExists": true,
+   "range": [
+    "15.1.23",
+    "16.8.3"
+   ],
+   "change": {
+    "last": "15.1.23",
+    "first": "16.0.0"
+   },
+   "tried": {
+    "15.1.23": "yes",
+    "16.8.3": "no",
+    "16.4.0": "no",
+    "16.0.11": "no",
+    "16.0.5": "no",
+    "16.0.2": "no",
+    "16.0.0": "no"
+   },
+   "installed": {
+    "15.1.23": {},
+    "16.8.3": {},
+    "16.4.0": {},
+    "16.0.11": {},
+    "16.0.5": {},
+    "16.0.2": {},
+    "16.0.0": {}
+   }
+  }
+ ]
+}

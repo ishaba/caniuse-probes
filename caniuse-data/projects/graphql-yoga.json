@@ -1,0 +1,106 @@
+{
+  "name": "GraphQL Yoga",
+  "types": ["server"],
+  "description": "GraphQL Yoga is a batteries-included cross-platform GraphQL over HTTP spec-compliant GraphQL Server using Envelop and GraphQL Tools that runs anywhere.",
+  "url": "https://the-guild.dev/graphql/yoga-server",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "",
+      "note": "With the `@graphql-yoga/plugin-apq` plugin."
+    },
+    "capabilities": {
+      "since": "-"
+    },
+    "defer": {
+      "since": "3.0.0",
+      "note": "Requires the defer and stream plugin. [Read more.](https://the-guild.dev/graphql/yoga-server/docs/features/defer-stream)"
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "-"
+    },
+    "directives-on-directives": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting with 17.0.0"
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "empty-selection-sets": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting with 17.1.0"
+    },
+    "executable-documents-descriptions": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting with 16.12.0"
+    },
+    "field-extensions": {
+      "since": "?"
+    },
+    "fragment-arguments": {
+      "since": "-"
+    },
+    "graphql-response+json": {
+      "since": "3.4.1",
+      "note": "[pr](https://github.com/graphql-hive/graphql-yoga/pull/1616)"
+    },
+    "http-batching": {
+      "since": "3.0.0",
+      "note": "[Read more.](https://the-guild.dev/graphql/yoga-server/docs/features/request-batching)"
+    },
+    "http-query": {
+      "since": "6.1.0",
+      "note": "[pr](https://github.com/graphql-hive/graphql-yoga/pull/4647), [release](https://github.com/graphql-hive/graphql-yoga/releases/tag/graphql-yoga%406.1.0)"
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "6.2.0 (partial)",
+      "note": "`PROPAGATE` and `HALT` are supported. `NULL` is rejected with a 400 (`ON_ERROR_UNSUPPORTED`) because it needs support in the execution engine ([GraphQL.js](../project/graphql-js)). `HALT` can't be used with `@defer`/`@stream`. [pr](https://github.com/graphql-hive/graphql-yoga/pull/4648), [release](https://github.com/graphql-hive/graphql-yoga/releases/tag/graphql-yoga%406.2.0)"
+    },
+    "one-of": {
+      "since": "2.0.0",
+      "note": "Requires the envelop extended validation plugin. [Read more.](https://github.com/graphql-hive/graphql-yoga/blob/main/packages/envelop/plugins/extended-validation/README.md)"
+    },
+    "persisted-documents": {
+      "since": "(partial)",
+      "note": "The protocol for persisted documents is still TBD. With the `@graphql-yoga/plugin-persisted-operations` plugin."
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "-"
+    },
+    "semantic-non-null": {
+      "since": "-"
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "3.0.0",
+      "note": "Requires the defer and stream plugin. [Read more.](https://the-guild.dev/graphql/yoga-server/docs/features/defer-stream)"
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

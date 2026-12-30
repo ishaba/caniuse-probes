@@ -1,0 +1,96 @@
+{
+  "name": "Apollo Client",
+  "types": ["client"],
+  "description": "A powerful JavaScript GraphQL client, designed to work well with React, React Native, Angular 2, or just plain JavaScript.",
+  "url": "https://github.com/apollographql/apollo-client",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "",
+      "note": ""
+    },
+    "capabilities": {
+      "since": "n/a",
+      "note": "There is no server capability so far that could justify adding support in Apollo Client"
+    },
+    "defer": {
+      "since": "4.1",
+      "note": "Apollo Client supports `@defer` using both `incremental v0.1` and `incremental v0.2` since 4.0. The protocol needs explicit opt-it ([blog post](https://www.apollographql.com/blog/stream-all-the-things-with-apollo-client-4-1))"
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "n/a"
+    },
+    "directives-on-directives": {
+      "since": "n/a"
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "executable-documents-descriptions": {
+      "since": "n/a"
+    },
+    "field-extensions": {
+      "since": "?"
+    },
+    "fragment-arguments": {
+      "since": "4.4.0-alpha.0",
+      "note": "Experimental, opt-in ([pr](https://github.com/apollographql/apollo-client/pull/13508), [release](https://github.com/apollographql/apollo-client/releases/tag/%40apollo%2Fclient%404.4.0-alpha.0))"
+    },
+    "graphql-response+json": {
+      "since": "4.0.0",
+      "note": "[pr](https://github.com/apollographql/apollo-client/pull/12254)"
+    },
+    "http-batching": {
+      "since": "3.0.0",
+      "note": "Via `BatchHttpLink` ([doc](https://www.apollographql.com/docs/react/api/link/apollo-link-batch-http))"
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "-"
+    },
+    "one-of": {
+      "since": "n/a"
+    },
+    "persisted-documents": {
+      "since": "(partial)",
+      "note": "The protocol for persisted documents is still TBD"
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "n/a"
+    },
+    "semantic-non-null": {
+      "since": "n/a"
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "4.1",
+      "note": "Apollo Client supports `@stream` using both `incremental v0.1` and `incremental v0.2` since 4.1. The protocol needs explicit opt-it ([blog post](https://www.apollographql.com/blog/stream-all-the-things-with-apollo-client-4-1))"
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

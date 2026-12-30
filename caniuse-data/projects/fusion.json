@@ -1,0 +1,87 @@
+{
+  "name": "Fusion",
+  "types": ["gateway"],
+  "description": "Fusion is ChilliCream's GraphQL federation gateway for .NET, part of the GraphQL Platform",
+  "url": "https://github.com/ChilliCream/graphql-platform",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": ""
+    },
+    "capabilities": {
+      "since": "-"
+    },
+    "defer": {
+      "since": ""
+    },
+    "deprecated-input-values": {
+      "since": ""
+    },
+    "deprecated-objects": {
+      "since": "16.6.1",
+      "note": "Opt-in via `EnableObjectDeprecation` ([pr](https://github.com/ChilliCream/graphql-platform/pull/10185))"
+    },
+    "directives-on-directives": {
+      "since": ""
+    },
+    "directives-on-variable-definitions": {
+      "since": ""
+    },
+    "empty-selection-sets": {
+      "since": "16.7.0",
+      "note": "Opt-in via `EnableEmptySelectionSets` ([pr](https://github.com/ChilliCream/graphql-platform/pull/10337))"
+    },
+    "executable-documents-descriptions": {
+      "since": ""
+    },
+    "field-extensions": {
+      "since": "16.0.0"
+    },
+    "fragment-arguments": {
+      "since": "-"
+    },
+    "graphql-response+json": {
+      "since": ""
+    },
+    "http-batching": {
+      "since": ""
+    },
+    "interfaces-on-interfaces": {
+      "since": ""
+    },
+    "mutations": {
+      "since": ""
+    },
+    "on-error": {
+      "since": ""
+    },
+    "one-of": {
+      "since": ""
+    },
+    "persisted-documents": {
+      "since": "(partial)",
+      "note": "The protocol for persisted documents is still TBD"
+    },
+    "queries": {
+      "since": ""
+    },
+    "repeatable-directives": {
+      "since": ""
+    },
+    "semantic-introspection": {
+      "since": ""
+    },
+    "semantic-non-null": {
+      "since": "16.0.0",
+      "note": "[pr](https://github.com/ChilliCream/graphql-platform/pull/9604)"
+    },
+    "specified-by": {
+      "since": ""
+    },
+    "stream": {
+      "since": "-"
+    },
+    "subscriptions": {
+      "since": ""
+    }
+  }
+}

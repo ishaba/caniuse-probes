@@ -1,0 +1,105 @@
+{
+  "name": "Grats",
+  "types": ["server"],
+  "description": "Implementation-First GraphQL for TypeScript.",
+  "url": "https://github.com/captbaritone/grats",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "n/a",
+      "note": ""
+    },
+    "capabilities": {
+      "since": "-",
+      "note": "Will be provided by [GraphQL.js](../project/graphql-js) [pr](https://github.com/graphql/graphql-js/pull/4523)"
+    },
+    "defer": {
+      "since": "n/a",
+      "note": "`@defer` is provided by the server"
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "-",
+      "note": ""
+    },
+    "directives-on-directives": {
+      "since": "-",
+      "note": "Will be provided by [GraphQL.js](../project/graphql-js) [pr](https://github.com/graphql/graphql-js/pull/4521)"
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "executable-documents-descriptions": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting in version 16.12.0 [pr](https://github.com/graphql/graphql-js/pull/4482)"
+    },
+    "field-extensions": {
+      "since": "?"
+    },
+    "fragment-arguments": {
+      "since": "n/a",
+      "note": "Provided by [GraphQL.js](../project/graphql-js) starting in version 17.0.0-alpha.8 [pr](https://github.com/graphql/graphql-js/pull/4015)"
+    },
+    "graphql-response+json": {
+      "since": "n/a",
+      "note": "Grats is transport agnostic."
+    },
+    "http-batching": {
+      "since": "?"
+    },
+    "http-query": {
+      "since": "n/a",
+      "note": "Grats is transport agnostic."
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "-",
+      "note": "Will be provided by [GraphQL.js](../project/graphql-js) [pr](https://github.com/graphql/graphql-js/pull/4364)"
+    },
+    "one-of": {
+      "since": "0.0.32",
+      "note": "[doc](https://grats.capt.dev/docs/docblock-tags/oneof-inputs/)"
+    },
+    "persisted-documents": {
+      "since": "n/a",
+      "note": ""
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "-"
+    },
+    "semantic-non-null": {
+      "since": "0.0.12",
+      "note": "[doc](https://grats.capt.dev/docs/guides/strict-semantic-nullability/), [commit](https://github.com/captbaritone/grats/commit/d4347092e81469a3920abc4a6750a5c4ca3f7b24)"
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "n/a",
+      "note": "`@stream` is provided by the server"
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

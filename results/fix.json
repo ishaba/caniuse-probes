@@ -1,0 +1,1576 @@
+{
+ "date": "2026-12-29T19:18:16.346Z",
+ "node": "v24.14.1",
+ "runs": 10,
+ "commit": "e8c80b4609f30e74f32cb312cace691f3336f53b",
+ "versions": {
+  "graphql-yoga": "6.2.1",
+  "apollo-server": "6.0.1",
+  "mercurius": "16.14.3",
+  "hot-chocolate": "16.8.3",
+  "spring-graphql": "2.1.1"
+ },
+ "packages": {
+  "graphql-yoga": {
+   "graphql": "17.2.0",
+   "@graphql-yoga/plugin-defer-stream": "4.2.1",
+   "@graphql-yoga/plugin-apq": "4.2.1",
+   "graphql-yoga": "6.2.1"
+  },
+  "apollo-server": {
+   "graphql": "17.2.0",
+   "@apollo/server": "6.0.1"
+  },
+  "mercurius": {
+   "graphql": "17.2.0",
+   "fastify": "5.12.10",
+   "mercurius": "16.14.3"
+  }
+ },
+ "rows": [
+  {
+   "server": "graphql-yoga",
+   "case": "defer-root",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "defer-object",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "defer-list",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "defer-list-label",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "defer-overlap",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "defer-nested",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "defer-two",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "defer-error",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "defer-off",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "graphql-yoga",
+   "case": "stream-list",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "wrong data",
+     "detail": "ended with {\"0\":{\"id\":\"3\"},\"items\":[{\"id\":\"1\"}]}",
+     "counts": {
+      "wrong data": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-root",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-object",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-list",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-list-label",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-overlap",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-nested",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-two",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-error",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "defer-off",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "apollo-server",
+   "case": "stream-list",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "wrong data",
+     "detail": "ended with {\"0\":{\"id\":\"3\"},\"items\":[{\"id\":\"1\"}]}",
+     "counts": {
+      "wrong data": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-root",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-object",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-list",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-list-label",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-overlap",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-nested",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-two",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-error",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Server received an operation that uses incremental delivery (@defer), but the client does not accept multipart/mixed HTTP responses. To enable incremental delivery support, add the HTTP header \"Accept: multipart/mixed; deferSpec=20220824\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "defer-off",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "mercurius",
+   "case": "stream-list",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Unknown directive \"@stream\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "refused",
+     "detail": "Unknown directive \"@stream\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Unknown directive \"@stream\".",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "refused",
+     "detail": "Unknown directive \"@stream\".",
+     "counts": {
+      "refused": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-root",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-object",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-list",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-list-label",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-overlap",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-nested",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-two",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-error",
+   "variants": {
+    "none": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "accept": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "items": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    },
+    "both": {
+     "outcome": "works",
+     "counts": {
+      "works": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "defer-off",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "hot-chocolate",
+   "case": "stream-list",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-root",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-object",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-list",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-list-label",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-overlap",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-nested",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-two",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-error",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "defer-off",
+   "variants": {
+    "none": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "accept": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "items": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    },
+    "both": {
+     "outcome": "whole",
+     "counts": {
+      "whole": 10
+     }
+    }
+   }
+  },
+  {
+   "server": "spring-graphql",
+   "case": "stream-list",
+   "variants": {
+    "none": {
+     "outcome": "refused",
+     "detail": "Validation error (UnknownDirective@[items]) : Unknown directive 'stream'",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "accept": {
+     "outcome": "refused",
+     "detail": "Validation error (UnknownDirective@[items]) : Unknown directive 'stream'",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "items": {
+     "outcome": "refused",
+     "detail": "Validation error (UnknownDirective@[items]) : Unknown directive 'stream'",
+     "counts": {
+      "refused": 10
+     }
+    },
+    "both": {
+     "outcome": "refused",
+     "detail": "Validation error (UnknownDirective@[items]) : Unknown directive 'stream'",
+     "counts": {
+      "refused": 10
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+  "name": "GraphQL Java",
+  "types": ["implementation"],
+  "description": "A Java library for building GraphQL APIs.",
+  "url": "https://github.com/graphql-java/graphql-java",
+  "features": {
+    "automatic-persisted-queries": {
+      "since": "",
+      "note": ""
+    },
+    "capabilities": {
+      "since": "-",
+      "note": "[issue](https://github.com/graphql-java/graphql-java/issues/3992)"
+    },
+    "defer": {
+      "since": "22.0 (partial)",
+      "note": "Experimental. Uses an older incremental delivery format ([release](https://github.com/graphql-java/graphql-java/releases/tag/v22.0), [issue](https://github.com/graphql-java/graphql-java/issues/4497))"
+    },
+    "deprecated-input-values": {
+      "since": "",
+      "note": ""
+    },
+    "deprecated-objects": {
+      "since": "-",
+      "note": "[issue](https://github.com/graphql-java/graphql-java/issues/4268)"
+    },
+    "directives-on-directives": {
+      "since": "master",
+      "note": "[pr](https://github.com/graphql-java/graphql-java/pull/4432)"
+    },
+    "directives-on-variable-definitions": {
+      "since": "",
+      "note": ""
+    },
+    "executable-documents-descriptions": {
+      "since": "master",
+      "note": "[pr](https://github.com/graphql-java/graphql-java/pull/4392)"
+    },
+    "field-extensions": {
+      "since": "-",
+      "note": "Type extensions that redefine a field are rejected ([source](https://github.com/graphql-java/graphql-java/blob/v26.2/src/main/java/graphql/schema/idl/SchemaTypeExtensionsChecker.java))"
+    },
+    "fragment-arguments": {
+      "since": "-",
+      "note": "[issue](https://github.com/graphql-java/graphql-java/issues/3750)"
+    },
+    "graphql-response+json": {
+      "since": "n/a",
+      "note": "GraphQL Java is transport agnostic."
+    },
+    "http-batching": {
+      "since": "?"
+    },
+    "http-query": {
+      "since": "n/a",
+      "note": "GraphQL Java is transport agnostic."
+    },
+    "interfaces-on-interfaces": {
+      "since": "",
+      "note": ""
+    },
+    "mutations": {
+      "since": "",
+      "note": ""
+    },
+    "on-error": {
+      "since": "-",
+      "note": "[pr](https://github.com/graphql-java/graphql-java/pull/4378)"
+    },
+    "one-of": {
+      "since": "21.2"
+    },
+    "persisted-documents": {
+      "since": "n/a",
+      "note": ""
+    },
+    "queries": {
+      "since": "",
+      "note": ""
+    },
+    "repeatable-directives": {
+      "since": "",
+      "note": ""
+    },
+    "semantic-introspection": {
+      "since": "?"
+    },
+    "semantic-non-null": {
+      "since": "-",
+      "note": "In progress ([pr](https://github.com/graphql-java/graphql-java/pull/4401))"
+    },
+    "specified-by": {
+      "since": "",
+      "note": ""
+    },
+    "stream": {
+      "since": "-",
+      "note": "[issue](https://github.com/graphql-java/graphql-java/issues/4497)"
+    },
+    "subscriptions": {
+      "since": "",
+      "note": ""
+    }
+  }
+}

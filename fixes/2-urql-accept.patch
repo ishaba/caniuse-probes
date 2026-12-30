@@ -1,0 +1,99 @@
+diff --git a/.changeset/accept-incremental-delivery.md b/.changeset/accept-incremental-delivery.md
+new file mode 100644
+index 00000000..c8b05c7e
+--- /dev/null
++++ b/.changeset/accept-incremental-delivery.md
+@@ -0,0 +1,5 @@
++---
++'@urql/core': patch
++---
++
++Name the incremental delivery formats in the default `Accept` header of operations that use `@defer` or `@stream`. Servers such as Apollo Server 6 and Mercurius refuse them otherwise. The header of all other operations is unchanged. This needs the fix for `@stream` items that refer to a `pending` entry: servers that see the new header answer in that format.
+diff --git a/packages/core/src/internal/fetchOptions.test.ts b/packages/core/src/internal/fetchOptions.test.ts
+index dd13d43c..51a380ac 100644
+--- a/packages/core/src/internal/fetchOptions.test.ts
++++ b/packages/core/src/internal/fetchOptions.test.ts
+@@ -1,7 +1,7 @@
+ // @vitest-environment jsdom
+ 
+ import { expect, describe, it } from 'vitest';
+-import { Kind } from '@0no-co/graphql.web';
++import { Kind, parse } from '@0no-co/graphql.web';
+ import { makeOperation } from '../utils/operation';
+ import { queryOperation, mutationOperation } from '../test-utils';
+ import { makeFetchBody, makeFetchURL, makeFetchOptions } from './fetchOptions';
+@@ -145,6 +145,44 @@ describe('makeFetchOptions', () => {
+     `);
+   });
+ 
++  it.each([
++    '{ a ... @defer { b } }',
++    '{ a { b @stream { c } } }',
++    '{ a { ...F } } fragment F on T { b ... on U @defer { c } }',
++  ])('names the incremental delivery formats for %s', source => {
++    const operation = makeOperation(
++      'query',
++      { key: 1, query: parse(source), variables: {} },
++      queryOperation.context
++    );
++    const { accept } = makeFetchOptions(operation, makeFetchBody(operation))
++      .headers as Record<string, string>;
++    expect(accept).toContain('multipart/mixed;incrementalSpec=v0.2');
++    expect(accept).toContain('multipart/mixed;deferSpec=20220824');
++    // NOTE: Browsers send a CORS preflight for anything longer
++    expect(accept.length).toBeLessThanOrEqual(128);
++  });
++
++  it.each([
++    '{ a(text: "@stream") }',
++    '{ a(text: """@defer""") }',
++    '{ a } # @defer\n',
++    '{ a @deferred @streams defer stream }',
++    'query ($defer: String = "@defer") { a(text: $defer) }',
++  ])('keeps the default accept header for %s', source => {
++    const accept = (query: string) => {
++      const operation = makeOperation(
++        'query',
++        { key: 1, query: parse(query), variables: {} },
++        queryOperation.context
++      );
++      return makeFetchOptions(operation, makeFetchBody(operation)).headers![
++        'accept'
++      ];
++    };
++    expect(accept(source)).toBe(accept('{ a }'));
++  });
++
+   it('handles the Headers object', () => {
+     const headers = new Headers();
+     headers.append('x-test', 'true');
+diff --git a/packages/core/src/internal/fetchOptions.ts b/packages/core/src/internal/fetchOptions.ts
+index 025399f4..4021bdc0 100644
+--- a/packages/core/src/internal/fetchOptions.ts
++++ b/packages/core/src/internal/fetchOptions.ts
+@@ -126,6 +126,13 @@ const serializeBody = (
+   }
+ };
+ 
++/** Checks a definition or selection for `@defer` or `@stream`, at any depth. */
++const isIncremental = (node: any): boolean =>
++  (node.directives || []).some(
++    ({ name }) => name.value === 'defer' || name.value === 'stream'
++  ) ||
++  (!!node.selectionSet && node.selectionSet.selections.some(isIncremental));
++
+ const isHeaders = (headers: HeadersInit): headers is Headers =>
+   'has' in headers && !Object.keys(headers).length;
+ 
+@@ -150,7 +157,10 @@ export const makeFetchOptions = (
+     accept:
+       operation.kind === 'subscription'
+         ? 'text/event-stream, multipart/mixed'
+-        : 'application/graphql-response+json, application/graphql+json, application/json, text/event-stream, multipart/mixed',
++        : operation.query.definitions.some(isIncremental)
++          ? // NOTE: Browsers send a CORS preflight for an `Accept` header of more than 128 characters
++            'application/graphql-response+json,multipart/mixed;incrementalSpec=v0.2,multipart/mixed;deferSpec=20220824,application/json'
++          : 'application/graphql-response+json, application/graphql+json, application/json, text/event-stream, multipart/mixed',
+   };
+   const extraOptions =
+     (typeof operation.context.fetchOptions === 'function'
