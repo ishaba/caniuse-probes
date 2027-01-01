@@ -1,9 +1,12 @@
 import type { Observation, SeenError, Snapshot } from '../verdict.ts';
 import { SLOW_FIELD_MS } from '../verdict.ts';
 
-export const GIVE_UP_MS = 50 * SLOW_FIELD_MS;
+const GIVE_UP_MS = 50 * SLOW_FIELD_MS;
 
-export interface Sink {
+/** A longer error message is cut off here. The end often says what to do, so a message of a real client has to fit. */
+export const LONGEST_MESSAGE = 2000;
+
+interface Sink {
   next(result: { data: unknown; errors?: readonly SeenError[] | undefined }): void;
   done(): void;
 }
@@ -20,11 +23,11 @@ export function collect(start: (sink: Sink) => () => void, giveUpMs = GIVE_UP_MS
       clearTimeout(timer);
       resolve({ snapshots, finished });
     };
+    let stop: (() => void) | undefined;
     const timer = setTimeout(() => {
       end(false);
       stop?.();
     }, giveUpMs);
-    let stop: (() => void) | undefined;
     try {
       stop = start({
         next: ({ data, errors = [] }) => {
@@ -45,5 +48,7 @@ export function collect(start: (sink: Sink) => () => void, giveUpMs = GIVE_UP_MS
   });
 }
 
-const tidy = (message: string): string => message.replace(/\s+/g, ' ').slice(0, 400);
-export const toSeen = (error: unknown): SeenError => ({ message: error instanceof Error ? error.message : String(error) });
+const tidy = (message: string): string => message.replace(/\s+/g, ' ').slice(0, LONGEST_MESSAGE);
+export const toSeen = (error: unknown): SeenError => ({
+  message: error instanceof Error ? error.message : String(error),
+});

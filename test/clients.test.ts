@@ -7,10 +7,11 @@ import { clientIds, clients } from '../src/clients/index.ts';
 import { collect } from '../src/clients/collect.ts';
 import { send } from '../src/http.ts';
 import { expectedFrom, measurePair } from '../src/measure.ts';
-import { readWire } from '../src/pairs.ts';
+import { ASKS } from '../src/page/data.ts';
+import { REQUESTS, readWire } from '../src/pairs.ts';
 import { contains, judge, plain, same } from '../src/verdict.ts';
 import { assemble, splitParts } from '../src/wire.ts';
-import type { Script } from './stubs.ts';
+import type { Handler, Script } from './stubs.ts';
 import { END, json, partOf, scripted, withStub } from './stubs.ts';
 
 const caseOf = (id: string) => cases.find((one) => one.id === id) as (typeof cases)[number];
@@ -37,6 +38,26 @@ const KNOWS: Record<ClientId, (typeof OLD | typeof NEW)[]> = {
 
 const observe = (client: ClientId, id: string, script: Script) =>
   withStub(scripted(script), async (url) => judge(await clients[client].run(url, caseOf(id).query), expectedOf(id)));
+
+/** The formats that an `Accept` header names, or none if it names no version. */
+const namedIn = (accept = ''): string[] =>
+  accept
+    .split(',')
+    .map((type) => type.replaceAll(/[\s"]/g, ''))
+    .filter((type) => type.startsWith('multipart/mixed'));
+
+for (const client of clientIds)
+  test(`${client}: really asks for the format that the results say it asks for`, async () => {
+    const sent: (string | undefined)[] = [];
+    await withStub(
+      (request, response) => {
+        sent.push(request.headers.accept);
+        json(response, { data: caseOf('defer-object').data });
+      },
+      (url) => clients[client].run(url, caseOf('defer-object').query),
+    );
+    assert.deepEqual(sent.map(namedIn), [namedIn(REQUESTS[ASKS[client]])]);
+  });
 
 const LATER = 100;
 for (const client of clientIds)
@@ -70,6 +91,28 @@ for (const { first, last } of [OLD, NEW])
     assert.equal((await observe('relay', 'defer-object', [partOf({ ...first, ...last }), END])).outcome, 'whole');
   });
 
+for (const [format, script] of [
+  ['incrementalSpec=v0.2', NEW],
+  ['deferSpec=20220824', OLD],
+] as const)
+  test(`relay: works with a server that refuses everything but ${format}`, async () => {
+    const picky: Handler = (request, response, body) => {
+      if (!namedIn(request.headers.accept).some((type) => type.endsWith(format)))
+        return void response
+          .writeHead(406, { 'content-type': 'application/json' })
+          .end('{"errors":[{"message":"no"}]}');
+      return void scripted([partOf(script.first) + '\r\n---', LATER, partOf(script.last).slice(5) + END])(
+        request,
+        response,
+        body,
+      );
+    };
+    const { outcome } = await withStub(picky, async (url) =>
+      judge(await clients.relay.run(url, caseOf('defer-object').query), expectedOf('defer-object')),
+    );
+    assert.equal(outcome, 'works');
+  });
+
 test('relay: a fragment that comes in several patches deeper down is put together', async () => {
   const label = 'relayCasesDeferOverlapQuery$defer$relayCasesDeferOverlap_Late';
   const patch = (...path: string[]) => ({ label, path, data: { slow: 'late' } });
@@ -84,9 +127,18 @@ test('relay: a fragment that comes in several patches deeper down is put togethe
 test('relay: a fragment is not shown before all of it has come', async () => {
   const label = 'relayCasesDeferOverlapQuery$defer$relayCasesDeferOverlap_Late';
   const early = { nested: { ok: 'fine', deep: { ok: 'fine' } } };
-  const patch = (path: string[], hasNext: boolean) => partOf({ incremental: [{ label, path, data: { slow: 'late' } }], hasNext });
-  const script = [partOf({ data: early, hasNext: true }), patch(['nested', 'deep'], true), LATER, patch(['nested'], false), END];
-  const { snapshots } = await withStub(scripted(script), (url) => clients.relay.run(url, caseOf('defer-overlap').query));
+  const patch = (path: string[], hasNext: boolean) =>
+    partOf({ incremental: [{ label, path, data: { slow: 'late' } }], hasNext });
+  const script = [
+    partOf({ data: early, hasNext: true }),
+    patch(['nested', 'deep'], true),
+    LATER,
+    patch(['nested'], false),
+    END,
+  ];
+  const { snapshots } = await withStub(scripted(script), (url) =>
+    clients.relay.run(url, caseOf('defer-overlap').query),
+  );
   const shown = snapshots.map(({ data }) => plain(data)).filter((data, i, all) => !same(data, all[i - 1]));
   assert.deepEqual(shown, [plain(early), plain(caseOf('defer-overlap').data)]);
 });
@@ -133,7 +185,10 @@ test('relay: a response that stops early is an error, not a result', async () =>
 });
 test('relay: a patch it cannot place is an error', async () => {
   const lost = { incremental: [{ label: 'nobody', path: ['nested'], data: { slow: 'late' } }], hasNext: false };
-  assert.equal((await observe('relay', 'defer-object', [partOf(OLD.first), LATER, partOf(lost), END])).outcome, 'refused');
+  assert.equal(
+    (await observe('relay', 'defer-object', [partOf(OLD.first), LATER, partOf(lost), END])).outcome,
+    'refused',
+  );
 });
 
 test('collect: a client that does not finish is unfinished and gets cancelled', async () => {
@@ -159,22 +214,22 @@ test('collect: later events change nothing', async () => {
 });
 describe('giving up', { concurrency: true }, () => {
   for (const client of clientIds)
-  test(`${client}: giving up closes the connection`, async () => {
-    let closed = false;
-    const finished = await withStub(
-      (_, response) => {
-        response.writeHead(200, { 'content-type': 'multipart/mixed; boundary="-"' });
-        response.write(partOf(KNOWS[client][0]?.first ?? {}) + '\r\n---');
-        response.on('close', () => (closed = true));
-      },
-      async (url) => {
-        const seen = await clients[client].run(url, caseOf('defer-object').query);
-        await new Promise((resolve) => setTimeout(resolve, 200));
-        return seen.finished;
-      },
-    );
-    assert.deepEqual([finished, closed], [false, true]);
-  });
+    test(`${client}: giving up closes the connection`, async () => {
+      let closed = false;
+      const finished = await withStub(
+        (_, response) => {
+          response.writeHead(200, { 'content-type': 'multipart/mixed; boundary="-"' });
+          response.write(partOf(KNOWS[client][0]?.first ?? {}) + '\r\n---');
+          response.on('close', () => (closed = true));
+        },
+        async (url) => {
+          const seen = await clients[client].run(url, caseOf('defer-object').query);
+          await new Promise((resolve) => setTimeout(resolve, 200));
+          return seen.finished;
+        },
+      );
+      assert.deepEqual([finished, closed], [false, true]);
+    });
 });
 
 test('measurePair runs ten times and one bad run decides', async () => {
@@ -197,10 +252,13 @@ test('the first part of every right answer is part of it, and all of it without 
 test('a server that gives a wrong plain answer is not measured', async () => {
   const errors = [{ message: 'x', path: ['nested', 'boom'] }];
   const ask = (id: string, answer: object) =>
-    withStub((_, response, body) => {
-      assert.doesNotMatch(body, /@defer/);
-      json(response, answer);
-    }, (url) => expectedFrom(url, caseOf(id)));
+    withStub(
+      (_, response, body) => {
+        assert.doesNotMatch(body, /@defer/);
+        json(response, answer);
+      },
+      (url) => expectedFrom(url, caseOf(id)),
+    );
   await assert.rejects(ask('defer-root', { data: { hello: 'world', slow: 'other' } }), /wrong answer/);
   await assert.rejects(ask('defer-root', { data: caseOf('defer-root').data, errors }), /wrong answer/);
   await assert.rejects(ask('defer-error', { data: caseOf('defer-error').data }), /wrong answer/);
@@ -209,7 +267,9 @@ test('a server that gives a wrong plain answer is not measured', async () => {
 
 test('the reference client needs real time between the parts', async () => {
   const read = (script: Script) =>
-    withStub(scripted(script), (url) => readWire(url, caseOf('defer-object').query, 'v0.2', expectedOf('defer-object')));
+    withStub(scripted(script), (url) =>
+      readWire(url, caseOf('defer-object').query, 'v0.2', expectedOf('defer-object')),
+    );
   assert.equal((await read([partOf(NEW.first) + '\r\n---', LATER, partOf(NEW.last).slice(5) + END])).outcome, 'works');
   assert.equal((await read([partOf(NEW.first) + partOf(NEW.last) + END])).outcome, 'whole');
   assert.equal((await read([partOf(NEW.first) + END])).outcome, 'refused');

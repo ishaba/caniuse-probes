@@ -10,8 +10,8 @@ import { specOf } from './servers.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const SCHEMA = join(ROOT, 'servers/schema.graphql');
-const DOTNET = process.env['DOTNET'] ?? 'dotnet';
-const MVN = process.env['MVN'] ?? 'mvn';
+const DOTNET = process.env.DOTNET ?? 'dotnet';
+const MVN = process.env.MVN ?? 'mvn';
 const START_TIMEOUT_MS = 40_000;
 
 // Without a listener a signal ends the process at once and leaves the server running.
@@ -21,7 +21,7 @@ export interface Target {
   version?: string;
   dependencies?: Record<string, string>;
 }
-export interface Running {
+interface Running {
   url: string;
   version: string;
   /** The installed versions of the direct dependencies, for Node.js servers. */
@@ -99,11 +99,17 @@ function prepare(id: ServerId, spec: ServerSpec, version: string, target: Target
     const main = spec.package ?? id;
     const dependencies = { ...spec.dependencies, ...target.dependencies, [main]: version };
     writeFileSync(join(dir, 'package.json'), JSON.stringify({ private: true, type: 'module', dependencies }));
-    buildIfChanged('npm', ['install', '--no-audit', '--no-fund', '--ignore-scripts', '--legacy-peer-deps'], dir, dependencies);
+    buildIfChanged(
+      'npm',
+      ['install', '--no-audit', '--no-fund', '--ignore-scripts', '--legacy-peer-deps'],
+      dir,
+      dependencies,
+    );
     cpSync(join(ROOT, 'servers/js/schema.mjs'), join(dir, 'schema.mjs'));
     cpSync(join(ROOT, `servers/js/${id}.mjs`), join(dir, 'server.mjs'));
     const installed = (name: string): string =>
-      (JSON.parse(readFileSync(join(dir, 'node_modules', name, 'package.json'), 'utf8')) as { version: string }).version;
+      (JSON.parse(readFileSync(join(dir, 'node_modules', name, 'package.json'), 'utf8')) as { version: string })
+        .version;
     return {
       file: 'node',
       args: ['server.mjs'],

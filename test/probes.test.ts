@@ -1,4 +1,4 @@
-// A probe that says "yes" to a server that merely ignored the request is worse than no probe.
+// A server that ignores a feature must not pass its probe.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { compare } from '../src/probe.ts';
@@ -6,8 +6,7 @@ import { probes } from '../src/probes.ts';
 import type { Handler } from './stubs.ts';
 import { json, multipart, withStub } from './stubs.ts';
 
-const probe = (name: string, handler: Handler) =>
-  withStub(handler, (url) => (probes[name] as (typeof probes)[string])(url));
+const probe = (name: string, handler: Handler) => withStub(handler, (url) => probes[name]!(url));
 
 const ignoresNewFeatures: Handler = (_, response) =>
   json(response, {
@@ -67,14 +66,13 @@ test('http-query: a server that also runs mutations is flagged', async () => {
 });
 
 test('stream: a multipart response with the whole list in one part is not support', async () => {
-  const result = await probe('stream',
-    multipart([{ data: { items: [{ id: '1' }, { id: '2' }, { id: '3' }] } }]),
-  );
+  const result = await probe('stream', multipart([{ data: { items: [{ id: '1' }, { id: '2' }, { id: '3' }] } }]));
   assert.equal(result.verdict, 'no');
 });
 
 test('defer: answering in another format than asked is written down', async () => {
-  const result = await probe('defer',
+  const result = await probe(
+    'defer',
     multipart([
       { data: { hello: 'world' }, pending: [{ id: '0', path: [] }], hasNext: true },
       { incremental: [{ id: '0', data: { slow: 'late' } }], completed: [{ id: '0' }], hasNext: false },
@@ -97,8 +95,14 @@ test('defer and stream: exactly the right data, whole and without errors', async
   assert.equal(await verdictOf({ incremental: [rest('1', '1')], hasNext: false }), 'no');
   assert.equal(await verdictOf({ incremental: [rest('3', '2')], hasNext: false }), 'no');
   assert.equal(await verdictOf({ incremental: [rest('2', '3')], hasNext: true }), 'no');
-  assert.equal(await verdictOf({ incremental: [{ ...rest('2', '3'), errors: [{ message: 'x' }] }], hasNext: false }), 'no');
-  const wrongName = [{ data: { hello: 'world' }, hasNext: true }, { incremental: [{ path: [], data: { slow: 'early' } }], hasNext: false }];
+  assert.equal(
+    await verdictOf({ incremental: [{ ...rest('2', '3'), errors: [{ message: 'x' }] }], hasNext: false }),
+    'no',
+  );
+  const wrongName = [
+    { data: { hello: 'world' }, hasNext: true },
+    { incremental: [{ path: [], data: { slow: 'early' } }], hasNext: false },
+  ];
   assert.equal((await probe('defer', multipart(wrongName))).verdict, 'no');
 });
 
@@ -108,7 +112,9 @@ test('the evidence shows the response that made the "yes"', async () => {
     { incremental: [{ path: [], data: { slow: 'late' } }], hasNext: false },
   ]);
   const result = await probe('defer', (request, response, body) =>
-    request.headers.accept?.includes('deferSpec') ? answer(request, response, body) : json(response, { errors: [] }, 406),
+    request.headers.accept?.includes('deferSpec')
+      ? answer(request, response, body)
+      : json(response, { errors: [] }, 406),
   );
   assert.equal(result.verdict, 'yes');
   assert.match(result.evidence, /^200 multipart/);

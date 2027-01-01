@@ -1,10 +1,16 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ConcreteRequest, GraphQLResponse, ReaderFragment, SelectorData, SingularReaderSelector } from 'relay-runtime';
+import type {
+  ConcreteRequest,
+  GraphQLResponse,
+  ReaderFragment,
+  SelectorData,
+  SingularReaderSelector,
+} from 'relay-runtime';
 import relayRuntime from 'relay-runtime';
 import { cases } from '../../cases.ts';
 import type { Observation, SeenError } from '../../verdict.ts';
-import { FORMATS, isCutOff, splitParts } from '../../wire.ts';
+import { EITHER, isCutOff, splitParts } from '../../wire.ts';
 import { collect, toSeen } from '../collect.ts';
 import { artifactNames } from './names.ts';
 import { relayPayloads } from './payloads.ts';
@@ -102,7 +108,7 @@ export const relay =
             const abort = new AbortController();
             customFetch(url, {
               method: 'POST',
-              headers: { 'content-type': 'application/json', accept: `${FORMATS['v0.1']}, application/json` },
+              headers: { 'content-type': 'application/json', accept: `${EITHER},application/json` },
               body: JSON.stringify({ query: params.text, operationName: params.name }),
               signal: abort.signal,
             })

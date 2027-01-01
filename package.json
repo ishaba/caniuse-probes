@@ -3,19 +3,25 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Runs real GraphQL servers and clients together and checks which experimental features really work",
+  "description": "Tests GraphQL clients and servers together with @defer, @stream and other new features",
   "engines": {
-    "node": ">=24"
+    "node": ">=24.2"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 120
   },
   "scripts": {
     "check": "npm run compile && tsc && npm test",
     "compile": "node src/clients/relay/compile.ts",
     "test": "node --test --test-concurrency=4 \"test/*.test.ts\"",
+    "test:page": "node --test test/page.browser.ts",
     "pairs": "npm run compile && node src/pairs.ts",
     "probe": "node src/probe.ts",
     "since": "node src/since.ts",
     "fix": "node src/fix.ts",
-    "page": "node src/page.ts"
+    "page": "node src/page.ts",
+    "format": "prettier --write src test servers/js"
   },
   "dependencies": {
     "@apollo/client": "4.3.12",
@@ -26,9 +32,15 @@
     "rxjs": "7.8.2"
   },
   "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
+    "@fontsource-variable/schibsted-grotesk": "6.0.1",
     "@types/node": "^24",
     "@types/relay-runtime": "*",
     "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "preact": "10.29.8",
+    "preact-render-to-string": "6.8.4",
+    "prettier": "3.10.3",
     "relay-compiler": "21.0.1",
     "typescript": "^5.9"
   }

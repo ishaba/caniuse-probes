@@ -1,6 +1,6 @@
 {
- "date": "2026-12-29T19:18:16.346Z",
- "node": "v24.14.1",
+ "date": "2026-12-30T23:33:33.374Z",
+ "node": "v24.24.0",
  "runs": 10,
  "commit": "e8c80b4609f30e74f32cb312cace691f3336f53b",
  "versions": {
@@ -335,7 +335,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -348,7 +348,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -367,7 +367,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -380,7 +380,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -399,7 +399,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -412,7 +412,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -431,7 +431,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -444,7 +444,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -463,7 +463,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -476,7 +476,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -495,7 +495,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -508,7 +508,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -527,7 +527,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -540,7 +540,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -559,7 +559,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -572,7 +572,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -621,7 +621,7 @@
    "variants": {
     "none": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }
@@ -635,7 +635,7 @@
     },
     "items": {
      "outcome": "refused",
-     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.",
+     "detail": "Apollo Server received an operation that uses incremental delivery (@defer or @stream), but the client accepts multipart/mixed HTTP responses only without the 'incrementalSpec=v0.2' parameter or with a different 'incrementalSpec' version, and Apollo Server only supports 'incrementalSpec=v0.2'. To enable incremental delivery support, add the HTTP header 'Accept: multipart/mixed; incrementalSpec=v0.2'.",
      "counts": {
       "refused": 10
      }

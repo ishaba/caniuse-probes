@@ -24,8 +24,12 @@ test('the draft allows incremental data in the first part', () => {
 test('streamed items are appended in both formats', () => {
   const start = { data: { items: [1] }, hasNext: true };
   const ids = { ...start, pending: [{ id: '0', path: ['items'] }] };
-  assert.deepEqual(assemble([ids, { incremental: [{ id: '0', items: [2, 3] }], hasNext: false }]), { items: [1, 2, 3] });
-  assert.deepEqual(assemble([start, { incremental: [{ path: ['items', 1], items: [2, 3] }], hasNext: false }]), { items: [1, 2, 3] });
+  assert.deepEqual(assemble([ids, { incremental: [{ id: '0', items: [2, 3] }], hasNext: false }]), {
+    items: [1, 2, 3],
+  });
+  assert.deepEqual(assemble([start, { incremental: [{ path: ['items', 1], items: [2, 3] }], hasNext: false }]), {
+    items: [1, 2, 3],
+  });
 });
 test('subPath leads deeper, and a patch adds to what is there', () => {
   const first: Part = { data: { nested: { deep: { ok: 'fine' } } }, pending: [{ id: '0', path: ['nested'] }] };
@@ -34,16 +38,37 @@ test('subPath leads deeper, and a patch adds to what is there', () => {
   assert.deepEqual(assemble([first, { incremental: [{ id: '0', data: { deep: { slow: 'late' } } }] }]), right);
 });
 test('errors are found wherever the formats put them', () => {
-  const [a, b, c] = ['a', 'b', 'c'].map((message) => [{ message }]) as [{ message: string }[], { message: string }[], { message: string }[]];
-  assert.deepEqual(errorsOf({ errors: a, incremental: [{ id: '0', errors: b }], completed: [{ id: '0', errors: c }] }), [...a, ...b, ...c]);
+  const [a, b, c] = ['a', 'b', 'c'].map((message) => [{ message }]) as [
+    { message: string }[],
+    { message: string }[],
+    { message: string }[],
+  ];
+  assert.deepEqual(
+    errorsOf({ errors: a, incremental: [{ id: '0', errors: b }], completed: [{ id: '0', errors: c }] }),
+    [...a, ...b, ...c],
+  );
 });
 test('an index says where a streamed item belongs, in any order and more than once', () => {
-  const item = (index: number, value: number) => ({ incremental: [{ path: ['items', index], items: [value] }], hasNext: true });
+  const item = (index: number, value: number) => ({
+    incremental: [{ path: ['items', index], items: [value] }],
+    hasNext: true,
+  });
   assert.deepEqual(assemble([{ data: { items: [1] } }, item(2, 3), item(1, 2), item(1, 2)]), { items: [1, 2, 3] });
 });
 test('a nested patch may stand before the one that creates its parent', () => {
-  const part: Part = { incremental: [{ id: '1', data: { slow: 'late' } }, { id: '0', data: { nested: { ok: 'fine' } } }] };
-  const first: Part = { data: {}, pending: [{ id: '0', path: [] }, { id: '1', path: ['nested'] }] };
+  const part: Part = {
+    incremental: [
+      { id: '1', data: { slow: 'late' } },
+      { id: '0', data: { nested: { ok: 'fine' } } },
+    ],
+  };
+  const first: Part = {
+    data: {},
+    pending: [
+      { id: '0', path: [] },
+      { id: '1', path: ['nested'] },
+    ],
+  };
   assert.deepEqual(assemble([first, part]), { nested: { ok: 'fine', slow: 'late' } });
 });
 test('a patch without a place is an error, not a guess', () => {
@@ -66,6 +91,9 @@ test('only complete parts are read while the body is arriving', () => {
   assert.equal(splitParts(type, part).length, 1);
 });
 test('a boundary look-alike inside a string does not split the part', () => {
-  const body = '\r\n---\r\ncontent-type: application/json\r\n\r\n{"data":{"text":"a\\r\\n--- b"},"hasNext":false}\r\n-----\r\n';
-  assert.deepEqual(splitParts('multipart/mixed; boundary="-"', body), [{ data: { text: 'a\r\n--- b' }, hasNext: false }]);
+  const body =
+    '\r\n---\r\ncontent-type: application/json\r\n\r\n{"data":{"text":"a\\r\\n--- b"},"hasNext":false}\r\n-----\r\n';
+  assert.deepEqual(splitParts('multipart/mixed; boundary="-"', body), [
+    { data: { text: 'a\r\n--- b' }, hasNext: false },
+  ]);
 });

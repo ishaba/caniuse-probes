@@ -4,12 +4,16 @@ export const FORMATS = {
   'v0.1': 'multipart/mixed;deferSpec=20220824',
   unnamed: 'multipart/mixed',
 } as const;
+/** Hot Chocolate knows the 2022 format by this name only. */
+export const RENAMED = 'multipart/mixed;incrementalSpec=v0.1';
+/** For a client that reads both formats. */
+export const EITHER = `${FORMATS['v0.2']},${FORMATS['v0.1']}`;
 export type Asked = keyof typeof FORMATS;
 export type Answered = 'v0.2' | 'v0.1' | 'older' | 'whole';
 
 type Json = Record<string, unknown>;
 export type Path = readonly (string | number)[];
-export interface WireError {
+interface WireError {
   message: string;
   path?: Path;
 }
@@ -32,7 +36,7 @@ export interface Part {
   hasNext?: boolean;
 }
 
-export const isMultipart = (contentType: string): boolean => contentType.toLowerCase().startsWith('multipart/');
+const isMultipart = (contentType: string): boolean => contentType.toLowerCase().startsWith('multipart/');
 
 /** With `isWhole: false` the body is still arriving, and its last section is left out: it may be cut anywhere. */
 export function splitParts(contentType: string, body: string, isWhole = true): Part[] {
@@ -63,13 +67,13 @@ export const errorsOf = (part: Part): WireError[] => [
 /** A response that stops before the server has said that nothing follows was cut off. */
 export const isCutOff = (parts: readonly Part[]): boolean => parts.length === 0 || parts.at(-1)?.hasNext === true;
 
-const isJson = (value: unknown): value is Json =>
+export const isObject = (value: unknown): value is Json =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 function deepMerge(into: Json, from: Json): void {
   for (const [key, value] of Object.entries(from)) {
     const old = into[key];
-    if (isJson(old) && isJson(value)) deepMerge(old, value);
+    if (isObject(old) && isObject(value)) deepMerge(old, value);
     else into[key] = value;
   }
 }
@@ -94,7 +98,7 @@ function apply(root: Json, { id, items, data }: Patch, path: Path): boolean {
   if (!data) return true;
   const target = at(root, path);
   const parent = at(root, path.slice(0, -1));
-  if (isJson(target)) deepMerge(target, structuredClone(data));
+  if (isObject(target)) deepMerge(target, structuredClone(data));
   // Before 2022 a streamed item came as `data` with its own index.
   else if (target === undefined && Array.isArray(parent)) parent[Number(path.at(-1))] = structuredClone(data);
   else return false;

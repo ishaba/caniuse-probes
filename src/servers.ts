@@ -1,4 +1,3 @@
-/** Versions are exact, because a result without a version is worthless. */
 export interface ServerSpec {
   readonly name: string;
   readonly runtime: 'node' | 'dotnet' | 'java';

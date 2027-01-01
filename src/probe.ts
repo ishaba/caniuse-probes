@@ -15,7 +15,7 @@ interface Entry {
   since: string;
   note?: string;
 }
-export type Agreement = 'agrees' | 'differs' | 'fills a gap' | 'not comparable';
+type Agreement = 'agrees' | 'differs' | 'fills a gap' | 'not comparable';
 
 /** The same reading of `since` as in caniuse's own `support.kt`: an empty string is "supported, version not given". */
 export function claimOf(entry: Entry | undefined): Claim {
@@ -37,7 +37,7 @@ export const probeServer = (id: ServerId, target: Target = {}, names = Object.ke
       const features: Record<string, Probe> = {};
       for (const name of names) {
         try {
-          features[name] = await (probes[name] as (url: string) => Promise<Probe>)(url);
+          features[name] = await probes[name]!(url);
         } catch (error) {
           features[name] = { verdict: 'error', evidence: String(error) };
         }
@@ -63,7 +63,13 @@ async function main(wanted: string[]): Promise<void> {
     const features = Object.fromEntries(
       Object.entries(measured.features).map(([name, probe]) => {
         const claim = claimOf(claims[name]);
-        return [name, { ...probe, ...(control ? {} : { claim, since: claims[name]?.since, result: compare(claim, probe.verdict) }) }];
+        return [
+          name,
+          {
+            ...probe,
+            ...(control ? {} : { claim, since: claims[name]?.since, result: compare(claim, probe.verdict) }),
+          },
+        ];
       }),
     );
     results.push({ ...measured, features });

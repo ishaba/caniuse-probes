@@ -21,7 +21,7 @@ test('finds the change wherever it is, and runs both of its neighbours', async (
   }
 });
 
-test('reports no change instead of inventing one', async () => {
+test('no change in the range gives undefined', async () => {
   assert.equal(await findChange(['1', '2', '3'], async () => 'yes'), undefined);
   assert.equal(await findChange(['1'], async () => 'yes'), undefined);
 });

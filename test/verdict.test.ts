@@ -2,10 +2,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cases, withoutDirectives } from '../src/cases.ts';
 import type { Expected, SeenError } from '../src/verdict.ts';
-import { contains, isWorse, judge, worst } from '../src/verdict.ts';
+import { isWorse } from '../src/outcome.ts';
+import { contains, judge, worst } from '../src/verdict.ts';
 
 const expected: Expected = { data: { hello: 'world', slow: 'late' }, first: { hello: 'world' }, errorPaths: [] };
-const withFieldError: Expected = { ...expected, data: { hello: 'world', nested: null }, errorPaths: [['nested', 'boom']] };
+const withFieldError: Expected = {
+  ...expected,
+  data: { hello: 'world', nested: null },
+  errorPaths: [['nested', 'boom']],
+};
 const boom: SeenError = { message: 'boom', path: ['nested', 'boom'] };
 const right = { at: 100, data: expected.data, errors: [] };
 const first = { at: 0, data: { hello: 'world' }, errors: [] };
@@ -40,7 +45,10 @@ test('unfinished: the time ran out, whether or not the data is complete', () => 
 });
 test('wrong data: missing, misplaced, null or no data without an error', () => {
   assert.equal(outcome(finished(first), expected), 'wrong data');
-  assert.equal(outcome(finished({ ...right, data: { hello: 'world', nested: { slow: 'late' } } }), expected), 'wrong data');
+  assert.equal(
+    outcome(finished({ ...right, data: { hello: 'world', nested: { slow: 'late' } } }), expected),
+    'wrong data',
+  );
   assert.equal(outcome(finished({ ...right, data: { hello: 'world', slow: null } }), expected), 'wrong data');
   assert.equal(outcome(finished(), expected), 'wrong data');
   const missing = { ...expected, data: { hello: 'world', slow: null } };
@@ -62,9 +70,15 @@ test('the lead ends with the first complete result, however often it is repeated
   assert.equal(outcome(finished({ ...right, at: 0 }, right), expected), 'whole');
 });
 test('wrong data: something wrong was shown before the end', () => {
-  const before = (...early: unknown[]) => judge(finished(...early.map((data, at) => ({ at, data, errors: [] })), right), expected);
+  const before = (...early: unknown[]) =>
+    judge(finished(...early.map((data, at) => ({ at, data, errors: [] })), right), expected);
   assert.equal(before({ hello: 'world' }).outcome, 'works');
-  for (const early of [{ hello: 'wrong' }, { hello: 'world', slow: null }, { hello: 'world', other: 1 }, { slow: 'late' }]) {
+  for (const early of [
+    { hello: 'wrong' },
+    { hello: 'world', slow: null },
+    { hello: 'world', other: 1 },
+    { slow: 'late' },
+  ]) {
     assert.equal(before(early).outcome, 'wrong data');
     assert.equal(before({ hello: 'world' }, early).outcome, 'wrong data');
   }
@@ -72,25 +86,59 @@ test('wrong data: something wrong was shown before the end', () => {
 });
 test('wrong data: what was shown disappears again', () => {
   for (const data of [first.data, {}, undefined])
-    assert.equal(outcome(finished(first, { ...right, at: 50 }, { at: 60, data, errors: [] }, right), expected), 'wrong data');
+    assert.equal(
+      outcome(finished(first, { ...right, at: 50 }, { at: 60, data, errors: [] }, right), expected),
+      'wrong data',
+    );
 });
 test('wrong data: a field is missing for a while although it is not deferred', () => {
   assert.equal(outcome(finished(first, right), { ...expected, first: expected.data }), 'wrong data');
 });
 test('contains: only fields and the end of a list may be left out', () => {
-  const whole = { list: [{ id: 1, name: 'a' }, { id: 2, name: null }], none: null };
-  for (const part of [{}, { list: [] }, { list: [{ id: 1 }] }, { list: [{}, { name: null }], none: null }, { none: undefined, __typename: 'T' }])
+  const whole = {
+    list: [
+      { id: 1, name: 'a' },
+      { id: 2, name: null },
+    ],
+    none: null,
+  };
+  for (const part of [
+    {},
+    { list: [] },
+    { list: [{ id: 1 }] },
+    { list: [{}, { name: null }], none: null },
+    { none: undefined, __typename: 'T' },
+  ])
     assert.ok(contains(whole, part), JSON.stringify(part));
-  for (const part of [null, { list: [{ id: 2 }] }, { list: [{}, {}, {}] }, { list: [, { id: 2 }] }, { list: { 0: { id: 1 } } }, { none: {} }, { list: null }])
+  for (const part of [
+    null,
+    { list: [{ id: 2 }] },
+    { list: [{}, {}, {}] },
+    { list: [, { id: 2 }] },
+    { list: { 0: { id: 1 } } },
+    { none: {} },
+    { list: null },
+  ])
     assert.ok(!contains(whole, part), JSON.stringify(part));
 });
 test('__typename is not data', () => {
-  assert.equal(outcome(finished({ ...right, data: { hello: 'world', slow: 'late', __typename: 'Query' } }), expected), 'whole');
+  assert.equal(
+    outcome(finished({ ...right, data: { hello: 'world', slow: 'late', __typename: 'Query' } }), expected),
+    'whole',
+  );
 });
 test('of several runs the most harmful one is reported', () => {
   const order = ['wrong data', 'refused', 'unfinished', 'whole', 'works'] as const;
   for (const [i, harm] of order.entries())
-    assert.equal(worst(order.slice(i).toReversed().map((one) => ({ outcome: one }))).outcome, harm);
+    assert.equal(
+      worst(
+        order
+          .slice(i)
+          .toReversed()
+          .map((one) => ({ outcome: one })),
+      ).outcome,
+      harm,
+    );
   assert.ok(isWorse({ outcome: 'wrong data' }, { outcome: 'refused' }));
   assert.ok(!isWorse({ outcome: 'works' }, { outcome: 'works' }));
 });

@@ -2,15 +2,16 @@ import type { Case } from './cases.ts';
 import { withoutDirectives } from './cases.ts';
 import type { Run } from './clients/index.ts';
 import { send } from './http.ts';
-import type { Expected, Outcome, Verdict } from './verdict.ts';
+import type { Counts, Outcome } from './outcome.ts';
+import { WORDS, overall } from './outcome.ts';
+import type { Expected, Verdict } from './verdict.ts';
 import { judge, same, worst } from './verdict.ts';
 
-/** Some failures depend on how the server happens to group its parts, so one run proves nothing. */
-export const RUNS = Number(process.env['RUNS'] ?? 10);
+/** Some failures depend on how the server groups its parts, so every query runs several times. */
+export const RUNS = Number(process.env.RUNS ?? 10);
 
-export type Counts = Partial<Record<Outcome, number>>;
 export interface Measured extends Verdict {
-  /** Every outcome that was seen; `outcome` is the worst of them. */
+  /** Every outcome that was seen; `outcome` is what they say together. */
   counts: Counts;
 }
 
@@ -19,7 +20,8 @@ export async function repeat<T extends Verdict>(once: () => Promise<T>): Promise
   for (let i = 0; i < RUNS; i++) runs.push(await once());
   const counts: Counts = {};
   for (const { outcome } of runs) counts[outcome] = (counts[outcome] ?? 0) + 1;
-  const { outcome, detail } = worst(runs);
+  const outcome = overall([counts]);
+  const { detail } = worst(runs);
   return { runs, measured: { outcome, ...(detail ? { detail } : {}), counts } };
 }
 
@@ -38,5 +40,7 @@ export const measurePair = async (run: Run, url: string, { query }: Case, expect
 
 export const show = ({ outcome, counts }: Measured): string =>
   Object.keys(counts).length > 1
-    ? Object.entries(counts).map(([name, count]) => `${name} ${count}/${RUNS}`).join(', ')
-    : outcome;
+    ? Object.entries(counts)
+        .map(([seen, count]) => `${WORDS[seen as Outcome]} ${count}/${RUNS}`)
+        .join(', ')
+    : WORDS[outcome];

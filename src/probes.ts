@@ -15,7 +15,8 @@ export interface Probe {
 const JSON_TYPE = 'application/json';
 const RESPONSE_TYPE = 'application/graphql-response+json';
 
-const summary = (r: Answer): string => `${r.status} ${r.type.split(';')[0]} ${r.text.replace(/\s+/g, ' ').slice(0, 220)}`;
+const summary = (r: Answer): string =>
+  `${r.status} ${r.type.split(';')[0]} ${r.text.replace(/\s+/g, ' ').slice(0, 220)}`;
 const verdict = (ok: unknown, r: Answer, detail?: string): Probe => ({
   verdict: ok ? 'yes' : 'no',
   ...(ok && detail ? { detail } : {}),
@@ -55,9 +56,15 @@ async function incremental(url: string, feature: keyof typeof INCREMENTAL): Prom
     if (!isEarly(assemble(parts.slice(0, 1))) || !same(assemble(parts), data)) continue;
     shown = answer;
     const answered = formatOf(parts);
-    formats.push(answered === asked || asked === 'unnamed' ? `${asked}: ${answered}` : `${asked}: answers in ${answered}`);
+    formats.push(
+      answered === asked || asked === 'unnamed' ? `${asked}: ${answered}` : `${asked}: answers in ${answered}`,
+    );
   }
-  return { verdict: formats.length ? 'yes' : 'no', ...(formats.length ? { detail: formats.join(', ') } : {}), evidence: shown ? summary(shown) : '' };
+  return {
+    verdict: formats.length ? 'yes' : 'no',
+    ...(formats.length ? { detail: formats.join(', ') } : {}),
+    evidence: shown ? summary(shown) : '',
+  };
 }
 /** Undefined when the reference client cannot make sense of the response: that is not support either. */
 function readable({ type, text }: Answer): Part[] | undefined {
@@ -74,20 +81,13 @@ export const probes: Record<string, (url: string) => Promise<Probe>> = {
   'graphql-response+json': async (url) => {
     const ok = await query(url, '{ hello }', { accept: RESPONSE_TYPE });
     const invalid = await query(url, '{ missing }', { accept: RESPONSE_TYPE });
-    return verdict(
-      ok.type.startsWith(RESPONSE_TYPE) && ok.json?.data?.hello === 'world' && invalid.status >= 400,
-      ok,
-    );
+    return verdict(ok.type.startsWith(RESPONSE_TYPE) && ok.json?.data?.hello === 'world' && invalid.status >= 400, ok);
   },
   'http-query': async (url) => {
     const read = await query(url, '{ hello }', { method: 'QUERY' });
     const write = await query(url, 'mutation { bump }', { method: 'QUERY' });
     const refusesWrites = write.json?.data?.bump !== 1;
-    return verdict(
-      read.json?.data?.hello === 'world',
-      read,
-      refusesWrites ? undefined : 'also runs mutations',
-    );
+    return verdict(read.json?.data?.hello === 'world', read, refusesWrites ? undefined : 'also runs mutations');
   },
   'http-batching': async (url) => {
     const body = [{ query: '{ hello }' }, { query: '{ a: hello }' }];
@@ -125,16 +125,10 @@ export const probes: Record<string, (url: string) => Promise<Probe>> = {
   'one-of': async (url) => {
     const one = await query(url, '{ find(by: { id: "1" }) }');
     const two = await query(url, '{ find(by: { id: "1", name: "x" }) }');
-    return verdict(
-      one.json?.data?.find === '1' && !two.json?.data?.find && two.json?.errors?.length > 0,
-      two,
-    );
+    return verdict(one.json?.data?.find === '1' && !two.json?.data?.find && two.json?.errors?.length > 0, two);
   },
   'fragment-arguments': async (url) => {
-    const r = await query(
-      url,
-      'query { ...F(v: "passed") } fragment F($v: String) on Query { echo(value: $v) }',
-    );
+    const r = await query(url, 'query { ...F(v: "passed") } fragment F($v: String) on Query { echo(value: $v) }');
     return verdict(r.json?.data?.echo === 'passed', r);
   },
   'executable-documents-descriptions': async (url) => {
@@ -162,7 +156,9 @@ export const probes: Record<string, (url: string) => Promise<Probe>> = {
   'repeatable-directives': async (url) => {
     const r = await query(url, '{ __schema { directives { name isRepeatable } } }');
     return verdict(
-      r.json?.data?.__schema?.directives?.some((d: { name: string; isRepeatable: boolean }) => d.name === 'tag' && d.isRepeatable),
+      r.json?.data?.__schema?.directives?.some(
+        (d: { name: string; isRepeatable: boolean }) => d.name === 'tag' && d.isRepeatable,
+      ),
       r,
     );
   },

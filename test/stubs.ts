@@ -19,8 +19,8 @@ export async function withStub<T>(handler: Handler, use: (url: string) => Promis
   }
 }
 
-export function json(response: ServerResponse, body: unknown, status = 200, type = 'application/json'): void {
-  response.writeHead(status, { 'content-type': type });
+export function json(response: ServerResponse, body: unknown, status = 200): void {
+  response.writeHead(status, { 'content-type': 'application/json' });
   response.end(JSON.stringify(body));
 }
 
@@ -31,9 +31,9 @@ export const END = '\r\n-----\r\n';
 /** What to write, and how many milliseconds to wait in between. */
 export type Script = readonly (string | Buffer | number)[];
 export const scripted =
-  (script: Script, parameters = ''): Handler =>
+  (script: Script): Handler =>
   async (_, response) => {
-    response.writeHead(200, { 'content-type': `multipart/mixed; boundary="-"${parameters}` });
+    response.writeHead(200, { 'content-type': 'multipart/mixed; boundary="-"' });
     for (const step of script) {
       if (step === 'destroy') return void response.destroy();
       if (typeof step === 'number') await new Promise((resolve) => setTimeout(resolve, step));
@@ -44,4 +44,5 @@ export const scripted =
     }
     response.end();
   };
-export const multipart = (parts: readonly object[]): Handler => scripted([...parts.flatMap((part) => [partOf(part), 20]), END]);
+export const multipart = (parts: readonly object[]): Handler =>
+  scripted([...parts.flatMap((part) => [partOf(part), 20]), END]);

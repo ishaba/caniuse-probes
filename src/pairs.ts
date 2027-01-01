@@ -1,8 +1,9 @@
 // Usage: node src/pairs.ts [server ...]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Case } from './cases.ts';
 import { cases } from './cases.ts';
+import { LONGEST_MESSAGE } from './clients/collect.ts';
 import type { ClientId } from './clients/index.ts';
 import { clientIds, clients } from './clients/index.ts';
 import { send } from './http.ts';
@@ -10,19 +11,25 @@ import type { Target } from './lab.ts';
 import { withServer } from './lab.ts';
 import type { Measured } from './measure.ts';
 import { RUNS, expectedFrom, measurePair, repeat, show } from './measure.ts';
+import { WORDS, isRight, isWorse } from './outcome.ts';
 import type { ServerId } from './servers.ts';
 import { parseTarget, serverIds, specOf } from './servers.ts';
+import { SUITE, changes, readSessions, saveSession } from './sessions.ts';
 import type { Expected } from './verdict.ts';
-import { isWorse, judge, plain, worst } from './verdict.ts';
-import type { Answered, Asked, Part } from './wire.ts';
-import { FORMATS, assemble, errorsOf, formatOf, isCutOff, splitParts } from './wire.ts';
+import { judge, plain, worst } from './verdict.ts';
+import type { Answered, Part } from './wire.ts';
+import { EITHER, FORMATS, RENAMED, assemble, errorsOf, formatOf, isCutOff, splitParts } from './wire.ts';
 
 const ROOT = join(import.meta.dirname, '..');
+
+/** What the servers are asked for. `renamed` is `v0.1` by its other name, `either` is `v0.2` or `v0.1`. */
+export const REQUESTS = { ...FORMATS, renamed: RENAMED, either: EITHER };
+export type Request = keyof typeof REQUESTS;
 
 export interface WireRow extends Measured {
   server: ServerId;
   case: string;
-  asked: Asked;
+  asked: Request;
   answered: Answered[];
   /** One response, as evidence for the worst outcome. */
   parts: Part[] | string;
@@ -37,11 +44,15 @@ export interface PairRow extends Measured {
 }
 
 /** The server alone, read by the reference client in `wire.ts`. */
-export async function readWire(url: string, query: string, asked: Asked, expected: Expected) {
-  const refused = (detail: string, parts: Part[] | string) => ({ outcome: 'refused' as const, detail: detail.slice(0, 600), parts });
+export async function readWire(url: string, query: string, asked: Request, expected: Expected) {
+  const refused = (detail: string, parts: Part[] | string) => ({
+    outcome: 'refused' as const,
+    detail: detail.slice(0, LONGEST_MESSAGE),
+    parts,
+  });
   let answer;
   try {
-    answer = await send(url, { body: { query }, accept: `${FORMATS[asked]}, application/json;q=0.1` });
+    answer = await send(url, { body: { query }, accept: `${REQUESTS[asked]}, application/json;q=0.1` });
   } catch (error) {
     return refused(`the server broke the connection: ${String(error)}`, '');
   }
@@ -72,7 +83,7 @@ export async function measure(id: ServerId, target: Target = {}, only: readonly 
         const expected = await expectedFrom(url, one);
         known.set(one.id, { one, expected });
         const at = { server: id, case: one.id };
-        for (const asked of Object.keys(FORMATS) as Asked[]) {
+        for (const asked of Object.keys(REQUESTS) as Request[]) {
           const { runs, measured } = await repeat(() => readWire(url, one.query, asked, expected));
           const answered = [...new Set(runs.flatMap((run) => ('answered' in run ? [run.answered] : [])))];
           wire.push({ ...at, asked, ...measured, answered, parts: worst(runs).parts });
@@ -98,8 +109,6 @@ export async function measure(id: ServerId, target: Target = {}, only: readonly 
   );
 }
 
-const isRight = ({ outcome }: Measured): boolean => outcome === 'works' || outcome === 'whole';
-
 async function main(wanted: string[]): Promise<void> {
   const versions: Record<string, string> = {};
   const packages: Record<string, Record<string, string>> = {};
@@ -113,18 +122,28 @@ async function main(wanted: string[]): Promise<void> {
     wire.push(...measured.wire);
     pairs.push(...measured.pairs);
     console.log(`\n${specOf(id).name} ${measured.version}`);
-    for (const row of measured.wire.filter(({ asked, answered }) => answered.some((format) => format !== asked && format !== 'whole' && asked !== 'unnamed')))
+    for (const row of measured.wire.filter(({ asked, answered }) =>
+      answered.some(
+        (format) => format !== 'whole' && asked !== 'unnamed' && format !== (asked === 'renamed' ? 'v0.1' : asked),
+      ),
+    ))
       console.log(`  ${row.case}: asked for ${row.asked}, answered in ${row.answered.join(', ')}`);
     for (const row of measured.pairs)
       if (!isRight(row) || (row.remedy && isWorse(row.remedy, row)))
-        console.log(`  ${row.client.padEnd(12)} ${row.case.padEnd(14)} ${show(row).padEnd(34)} with another Accept: ${row.remedy ? show(row.remedy) : ''}`);
+        console.log(
+          `  ${row.client.padEnd(12)} ${row.case.padEnd(14)} ${show(row).padEnd(34)} with another Accept: ${row.remedy ? show(row.remedy) : ''}`,
+        );
   }
   for (const { package: name } of Object.values(clients))
-    versions[name] = (JSON.parse(readFileSync(join(ROOT, 'node_modules', name, 'package.json'), 'utf8')) as { version: string }).version;
-  if (!wanted.length)
-    writeFileSync(
-      join(ROOT, 'results/pairs.json'),
-      `${JSON.stringify({ date: new Date().toISOString(), node: process.version, runs: RUNS, versions, packages, wire, pairs }, null, 1)}\n`,
+    versions[name] = (
+      JSON.parse(readFileSync(join(ROOT, 'node_modules', name, 'package.json'), 'utf8')) as { version: string }
+    ).version;
+  if (wanted.length) return;
+  const date = new Date().toISOString();
+  saveSession({ suite: SUITE, date, node: process.version, runs: RUNS, versions, packages, wire, pairs });
+  for (const { before, after } of changes(readSessions()))
+    console.log(
+      `\nCHANGED ${after.client} ${after.server} ${after.case}: was ${WORDS[before.outcome]} in ${before.counts[before.outcome]} of ${before.runs} runs, now ${WORDS[after.outcome]} in ${after.counts[after.outcome]} of ${after.runs}`,
     );
 }
 

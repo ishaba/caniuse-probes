@@ -1,18 +1,9 @@
 import { isDeepStrictEqual } from 'node:util';
+import type { Outcome } from './outcome.ts';
+import { isWorse } from './outcome.ts';
+import type { Path } from './wire.ts';
+import { isObject } from './wire.ts';
 
-export type Outcome =
-  /** A useful early result, then the right data. */
-  | 'works'
-  /** The data is right, but nothing came early. */
-  | 'whole'
-  /** The client had not finished when the time ran out, so nothing is known about its final data. */
-  | 'unfinished'
-  /** The client reported an error that the query without the directive does not have. */
-  | 'refused'
-  /** Without reporting such an error, the client ended with missing or wrong data, or showed some before the end. */
-  | 'wrong data';
-
-type Path = readonly (string | number)[];
 export interface SeenError {
   message: string;
   /** Only an error of a field has one: a broken connection or a refused request does not. */
@@ -64,8 +55,6 @@ export function contains(whole: unknown, part: unknown): boolean {
   if (!isObject(whole) || !isObject(part)) return same(whole, part);
   return Object.entries(plain(part) as object).every(([key, item]) => key in whole && contains(whole[key], item));
 }
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 export function judge({ snapshots, finished }: Observation, expected: Expected): Verdict {
   const last = snapshots.at(-1);
@@ -82,7 +71,9 @@ export function judge({ snapshots, finished }: Observation, expected: Expected):
 
   const began = snapshots.findIndex(({ data }) => !isEmpty(data));
   const shown = began < 0 ? [] : snapshots.slice(began);
-  const wrong = shown.find(({ data }, i) => !contains(data, shown[i - 1]?.data ?? expected.first) || !contains(expected.data, data));
+  const wrong = shown.find(
+    ({ data }, i) => !contains(data, shown[i - 1]?.data ?? expected.first) || !contains(expected.data, data),
+  );
   if (wrong) return { outcome: 'wrong data', detail: `showed ${JSON.stringify(plain(wrong.data))} before the end` };
 
   // Not the last result: a client may repeat complete data when the connection closes.
@@ -91,12 +82,6 @@ export function judge({ snapshots, finished }: Observation, expected: Expected):
   return { outcome: lead >= EARLY_MS ? 'works' : 'whole' };
 }
 
-const BY_HARM: readonly Outcome[] = ['wrong data', 'refused', 'unfinished', 'whole', 'works'];
-
-export const isWorse = (a: Verdict, b: Verdict): boolean => BY_HARM.indexOf(a.outcome) < BY_HARM.indexOf(b.outcome);
-
 export function worst<T extends Verdict>(runs: readonly T[]): T {
-  const [first] = [...runs].sort((a, b) => BY_HARM.indexOf(a.outcome) - BY_HARM.indexOf(b.outcome));
-  if (!first) throw new Error('nothing was run');
-  return first;
+  return runs.reduce((a, b) => (isWorse(b, a) ? b : a));
 }

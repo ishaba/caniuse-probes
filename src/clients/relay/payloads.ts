@@ -12,7 +12,11 @@ interface Node {
 }
 
 /** Field names from the root of the query to the fragment that carries this `@defer` label. */
-function fragmentPlace(selections: readonly Node[], label: string, path: readonly string[] = []): readonly string[] | undefined {
+function fragmentPlace(
+  selections: readonly Node[],
+  label: string,
+  path: readonly string[] = [],
+): readonly string[] | undefined {
   for (const node of selections) {
     if (node.kind === 'Defer' && node.label === label) return path;
     const inner = node.kind === 'LinkedField' ? [...path, node.alias ?? node.name ?? ''] : path;
@@ -76,7 +80,10 @@ export function relayPayloads(request: ConcreteRequest): (part: Part) => GraphQL
     if (failed.length) throw new Error(`a deferred fragment failed as a whole: ${failed[0]?.message}`);
     return payloads.map(
       (payload, i) =>
-        ({ ...payload, extensions: { is_final: part.hasNext !== true && i === payloads.length - 1 } }) as unknown as GraphQLResponse,
+        ({
+          ...payload,
+          extensions: { is_final: part.hasNext !== true && i === payloads.length - 1 },
+        }) as unknown as GraphQLResponse,
     );
   };
 }

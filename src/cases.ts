@@ -34,7 +34,13 @@ export const cases: readonly Case[] = [
     checks: 'a deferred fragment inside every item of a list',
     directive: 'defer',
     query: 'query Q { items { id ...Late @defer } } fragment Late on Item { slow }',
-    data: { items: [{ id: '1', slow: 'late 1' }, { id: '2', slow: 'late 2' }, { id: '3', slow: 'late 3' }] },
+    data: {
+      items: [
+        { id: '1', slow: 'late 1' },
+        { id: '2', slow: 'late 2' },
+        { id: '3', slow: 'late 3' },
+      ],
+    },
     first: { items: [{ id: '1' }, { id: '2' }, { id: '3' }] },
   },
   {
@@ -42,7 +48,13 @@ export const cases: readonly Case[] = [
     checks: 'a labelled deferred fragment inside every item of a list (Relay labels every @defer)',
     directive: 'defer',
     query: 'query Q { items { id ...Late @defer(label: "late") } } fragment Late on Item { slow }',
-    data: { items: [{ id: '1', slow: 'late 1' }, { id: '2', slow: 'late 2' }, { id: '3', slow: 'late 3' }] },
+    data: {
+      items: [
+        { id: '1', slow: 'late 1' },
+        { id: '2', slow: 'late 2' },
+        { id: '3', slow: 'late 3' },
+      ],
+    },
     first: { items: [{ id: '1' }, { id: '2' }, { id: '3' }] },
   },
   {
@@ -99,5 +111,4 @@ export const cases: readonly Case[] = [
   },
 ];
 
-export const withoutDirectives = (query: string): string =>
-  query.replace(/\s*@(?:defer|stream)(?:\([^)]*\))?/g, '');
+export const withoutDirectives = (query: string): string => query.replace(/\s*@(?:defer|stream)(?:\([^)]*\))?/g, '');

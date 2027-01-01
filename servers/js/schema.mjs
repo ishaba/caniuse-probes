@@ -43,7 +43,6 @@ const resolvers = {
 export function makeSchema({ incremental } = {}) {
   const schema = buildSchema(sdl + (incremental ? incrementalDirectives : ''));
   for (const [type, fields] of Object.entries(resolvers))
-    for (const [field, resolve] of Object.entries(fields))
-      schema.getType(type).getFields()[field].resolve = resolve;
+    for (const [field, resolve] of Object.entries(fields)) schema.getType(type).getFields()[field].resolve = resolve;
   return schema;
 }

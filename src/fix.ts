@@ -56,7 +56,9 @@ async function urqlFrom(variant: Variant): Promise<ClientModule> {
 
 async function main(): Promise<void> {
   const variants = Object.keys(VARIANTS) as Variant[];
-  const modules = await Promise.all(variants.map(async (variant) => [variant, urql(fetch, await urqlFrom(variant))] as const));
+  const modules = await Promise.all(
+    variants.map(async (variant) => [variant, urql(fetch, await urqlFrom(variant))] as const),
+  );
   const rows: FixRow[] = [];
   const versions: Record<string, string> = {};
   const packages: Record<string, Record<string, string>> = {};
@@ -65,17 +67,29 @@ async function main(): Promise<void> {
       versions[server] = running.version;
       if (running.packages) packages[server] = running.packages;
       console.log(`\n${specOf(server).name} ${running.version}`);
-      for (const one of cases) {
-        const expected = await expectedFrom(running.url, one);
+      for (const query of cases) {
+        const expected = await expectedFrom(running.url, query);
         const measured: [Variant, Measured][] = [];
-        for (const [variant, run] of modules) measured.push([variant, await measurePair(run, running.url, one, expected)]);
-        rows.push({ server, case: one.id, variants: Object.fromEntries(measured) as Record<Variant, Measured> });
-        console.log(`  ${one.id.padEnd(20)} ${measured.map(([variant, row]) => `${variant}: ${show(row)}`.padEnd(22)).join(' ')}`);
+        for (const [variant, run] of modules)
+          measured.push([variant, await measurePair(run, running.url, query, expected)]);
+        rows.push({ server, case: query.id, variants: Object.fromEntries(measured) as Record<Variant, Measured> });
+        console.log(
+          `  ${query.id.padEnd(20)} ${measured.map(([variant, row]) => `${variant}: ${show(row)}`.padEnd(22)).join(' ')}`,
+        );
       }
     });
-  const result = { date: new Date().toISOString(), node: process.version, runs: RUNS, commit: COMMIT, versions, packages, rows };
+  const result = {
+    date: new Date().toISOString(),
+    node: process.version,
+    runs: RUNS,
+    commit: COMMIT,
+    versions,
+    packages,
+    rows,
+  };
   writeFileSync(join(ROOT, 'results/fix.json'), `${JSON.stringify(result, null, 1)}\n`);
 }
 
 await main();
+// urql keeps timers alive.
 process.exit(0);
